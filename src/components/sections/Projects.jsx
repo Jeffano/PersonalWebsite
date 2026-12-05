@@ -4,15 +4,16 @@ import { projects } from "../../data/constants";
 import ProjectCard from "../cards/ProjectCard";
 
 const Container = styled.div`
-margin-top: 100px;
-display: flex;
-flex-direction: column;
-justify-content-center;
-position: relative;
-z-index: 1;
-padding: 0 16px;
-align-items: center;
+  margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  padding: 0 16px;
+  align-items: center;
 `;
+
 const Wrapper = styled.div`
   position: relative;
   display: flex;
@@ -50,16 +51,18 @@ const Desc = styled.div`
 `;
 
 const ToggleButtonGroup = styled.div`
-display: flex;
-border: 1.5px solid ${({ theme }) => theme.primary};
-color: ${({ theme }) => theme.primary};
-font-size: 16px;
-border-radius: 12px;
-font-weight 500;
-margin: 22px 0;
-@media (max-width: 768px){
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  border: 1.5px solid ${({ theme }) => theme.primary};
+  color: ${({ theme }) => theme.primary};
+  font-size: 16px;
+  border-radius: 12px;
+  font-weight: 500;
+  margin: 22px 0;
+  @media (max-width: 768px) {
     font-size: 12px;
-}
+  }
 `;
 
 const ToggleButton = styled.div`
@@ -76,7 +79,7 @@ const ToggleButton = styled.div`
   ${({ active, theme }) =>
     active &&
     `
-  background:  ${theme.primary + 20};
+    background: ${theme.primary + 20};
   `}
 `;
 
@@ -93,67 +96,53 @@ const CardContainer = styled.div`
   flex-wrap: wrap;
 `;
 
+// Each "value" must match the "category" field in constants.js
+const FILTERS = [
+  { value: "all", label: "ALL" },
+  { value: "ai", label: "AI" },
+  { value: "web-app", label: "WEB APPLICATIONS" },
+  { value: "ml", label: "MACHINE LEARNING" },
+  { value: "python", label: "PYTHON APPLICATIONS" },
+  { value: "java", label: "JAVA APPLICATIONS" },
+];
+
 const Projects = ({ openModal, setOpenModal }) => {
   const [toggle, setToggle] = useState("all");
+
+  const visibleProjects =
+    toggle === "all"
+      ? projects
+      : projects.filter((item) => item.category === toggle);
+
   return (
     <Container id="Projects">
       <Wrapper>
         <Title>Projects</Title>
-        <Desc
-          style={{
-            marginBottom: "40px",
-          }}
-        >
-          My Personal Projects
-        </Desc>
+        <Desc style={{ marginBottom: "40px" }}>My Personal Projects</Desc>
+
         <ToggleButtonGroup>
-          <ToggleButton
-            active={toggle === "all"}
-            onClick={() => setToggle("all")}
-          >
-            ALL
-          </ToggleButton>
-          <Divider />
-          <ToggleButton
-            active={toggle === "web-app"}
-            onClick={() => setToggle("web-app")}
-          >
-            WEB APPLICATIONS
-          </ToggleButton>
-          <Divider />
-          <ToggleButton 
-            active={toggle === "ml"} 
-            onClick={() => setToggle("ml")}
-            >
-            MACHINE LEARNING
-          </ToggleButton>
-          <Divider />
-          <ToggleButton active={toggle === "python"} onClick={() => setToggle("python")}>
-            PYTHON APPLICATIONS
-          </ToggleButton>
-          <Divider />
-          <ToggleButton active={toggle === "java"} onClick={() => setToggle("java")}>
-            JAVA APPLICATIONS
-          </ToggleButton>
+          {FILTERS.map((filter, index) => (
+            <React.Fragment key={filter.value}>
+              {index > 0 && <Divider />}
+              <ToggleButton
+                active={toggle === filter.value}
+                onClick={() => setToggle(filter.value)}
+              >
+                {filter.label}
+              </ToggleButton>
+            </React.Fragment>
+          ))}
         </ToggleButtonGroup>
+
         <CardContainer>
-          {toggle === "all" &&
-            projects.map((project) => (
-              <ProjectCard
-                project={project}
-                openModal={openModal}
-                setOpenModal={setOpenModal}
-              />
-            ))}
-          {projects
-            .filter((item) => item.category === toggle)
-            .map((project) => (
-              <ProjectCard
-                project={project}
-                openModal={openModal}
-                setOpenModal={setOpenModal}
-              />
-            ))}
+          {visibleProjects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              openModal={openModal}
+              setOpenModal={setOpenModal}
+            />
+          ))}
         </CardContainer>
       </Wrapper>
     </Container>

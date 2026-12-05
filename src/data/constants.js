@@ -23,6 +23,14 @@ import Superhero from "../images/Superhero.png";
 import GeneScope from "../images/GeneScope.png";
 import LaneDetection from "../images/LaneDetection.png";
 import TurboFan from "../images/TurboFan.png";
+import TenantWise from "../images/TenantWise.png";
+import WesternLogo from "../images/Western.png";
+import FXLogo from "../images/FX.png";
+import IBLogo from "../images/IB.png";
+import WesternAILogo from "../images/WesternAI.png";
+import BuckmasterLogo from "../images/BuckmasterInstitute.png";
+import AstroStemLogo from "../images/AstroStemLabs.png";
+import SpiritOfMathLogo from "../images/SpiritOfMath.jpg";
 
 /**
 {
@@ -58,232 +66,97 @@ export const Bio = {
   linkedin: "https://www.linkedin.com/in/jeffanojohn/",
 };
 
+const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
+const ICONIFY = "https://api.iconify.design";
+const SIMPLE = "https://cdn.simpleicons.org";
+const ACCENT = "%234F5FD1";
+
 export const skills = [
+  {
+    title: "AI & Machine Learning",
+    skills: [
+      { name: "Anthropic Claude", image: `${ICONIFY}/logos/claude-icon.svg` },
+      { name: "RAG", image: `${ICONIFY}/mdi/file-search-outline.svg?color=${ACCENT}` },
+      { name: "Vector Search", image: `${ICONIFY}/mdi/vector-polyline.svg?color=${ACCENT}` },
+      { name: "Model Context Protocol (MCP)", image: `${SIMPLE}/modelcontextprotocol/white` },
+      { name: "LLM Evaluation", image: `${ICONIFY}/mdi/clipboard-check-outline.svg?color=${ACCENT}` },
+      { name: "Amazon Bedrock", image: `${ICONIFY}/logos/aws-bedrock.svg` },
+      { name: "Hugging Face", image: `${DEVICON}/huggingface/huggingface-original.svg` },
+      { name: "TensorFlow", image: `${DEVICON}/tensorflow/tensorflow-original.svg` },
+      { name: "Scikit Learn", image: `${DEVICON}/scikitlearn/scikitlearn-original.svg` },
+      { name: "Jupyter", image: `${DEVICON}/jupyter/jupyter-original.svg` },
+    ],
+  },
   {
     title: "Data Engineering",
     skills: [
-      {
-        name: "Databricks",
-        image:
-          "https://www.vectorlogo.zone/logos/databricks/databricks-icon.svg",
-      },
-      {
-        name: "Apache Spark",
-        image:
-          "https://upload.wikimedia.org/wikipedia/commons/f/f3/Apache_Spark_logo.svg",
-      },
-      {
-        name: "Delta Lake",
-        image: "https://avatars.githubusercontent.com/u/28974706?s=200&v=4",
-      },
-      {
-        name: "Google Cloud Platform",
-        image:
-          "https://www.vectorlogo.zone/logos/google_cloud/google_cloud-icon.svg",
-      },
-      {
-        name: "Unity Catalog",
-        image:
-          "https://www.databricks.com/wp-content/uploads/2023/09/uc-logo.png",
-      },
-      {
-        name: "ETL / ELT",
-        image: "https://cdn-icons-png.flaticon.com/512/8297/8297296.png",
-      },
-      {
-        name: "CDC",
-        image: "https://cdn-icons-png.flaticon.com/512/2103/2103633.png",
-      },
-      {
-        name: "SQL",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg",
-      },
-    ],
-  },
-
-  {
-    title: "Frontend",
-    skills: [
-      {
-        name: "React",
-        image:
-          "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMS41IC0xMC4yMzE3NCAyMyAyMC40NjM0OCI+CiAgPHRpdGxlPlJlYWN0IExvZ288L3RpdGxlPgogIDxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSIyLjA1IiBmaWxsPSIjNjFkYWZiIi8+CiAgPGcgc3Ryb2tlPSIjNjFkYWZiIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiPgogICAgPGVsbGlwc2Ugcng9IjExIiByeT0iNC4yIi8+CiAgICA8ZWxsaXBzZSByeD0iMTEiIHJ5PSI0LjIiIHRyYW5zZm9ybT0icm90YXRlKDYwKSIvPgogICAgPGVsbGlwc2Ugcng9IjExIiByeT0iNC4yIiB0cmFuc2Zvcm09InJvdGF0ZSgxMjApIi8+CiAgPC9nPgo8L3N2Zz4K",
-      },
-      {
-        name: "Next.js",
-        image:
-          "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACTklEQVR4Ab1XAaQqURB9DyohSykREpRIQSAlBCoECKUFCSRCBBEAaSEABQEoCIEASCwAUICALgCo83do0//9v819XX845O7VnDkzOzP7JWGaBd3C3IJpQVjAHeJ+Rs9a97vKLGrBsB1KgMhEP3FMUUwt4ENMfxr1yQIU4SSjRkbeOZtERmHk6pXQVDlnkHh9S+QLTm1hkiz4n/gzFQuny9FoFLquE+i34x+n02k0m00UCoV3BIzn3MMJrVYLtp1OJ0cS/X4f5/MZhmG8IyDsWtDfEaDIn2232/3zbrvdxuFwwGg04qRBt+VnETBNE0IIkE2n07/erdfrWK/X6Ha73Hb9ZXII3G43ivy3dNRqtZe7lUoFs9mM6oBDwCQCgquALT1FT3a5XF7qIZ/PYzgcolqtcggIIgBZAgRKB6lCRalp2uM8k8mAVMrlchwC+DEBipycE4n5fP44j8ViKJVKSCaTbAJCpgaez4vFIsjoWa/XA50FAgEkEgmEw2F2CkxZBZ5Br5tt1ITcbjd8Ph88Hg+7CBefECCsVitS4aVJcV9D/VMCVITk/Hq9YrPZyBBo2a1YMGvAcQYcj0cCtWMugcdYNhjDiBrP25mx3++x3W6RzWZZ8isfxzQLlsslJpMJpYY5jhkqcOH1ejEYDDAej9FoNOByuZxGsfqVzC7KTqcDSkkqleKsZOqX0mAwiHK5DGrJfr+fs5SqX8sjkQji8ThCoRC+v78Za7l6JagrUh3YkUuZpqgwDaecc9VYSDoV5Fg+at7n+eLN57kuE/EvzHr/Kvs31aYAAAAASUVORK5CYII=",
-      },
-      {
-        name: "Angular",
-        image:
-          "https://camo.githubusercontent.com/8886130b3d8aba95dbdd7c4f9a41029606424cc06d1873c1ced87dd55a222fef/68747470733a2f2f616e67756c61722e696f2f6173736574732f696d616765732f6c6f676f732f616e67756c61722f616e67756c61722e737667",
-      },
-      {
-        name: "HTML",
-        image: "https://www.w3.org/html/logo/badge/html5-badge-h-solo.png",
-      },
-      {
-        name: "CSS",
-        image:
-          "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/CSS3_logo_and_wordmark.svg/1452px-CSS3_logo_and_wordmark.svg.png",
-      },
-      {
-        name: "JavaScript",
-        image:
-          "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/JavaScript-logo.png/800px-JavaScript-logo.png",
-      },
-      {
-        name: "Bootstrap",
-        image:
-          "https://getbootstrap.com/docs/5.3/assets/brand/bootstrap-logo-shadow.png",
-      },
+      { name: "Databricks", image: `${ICONIFY}/logos/databricks.svg` },
+      { name: "Apache Spark", image: `${DEVICON}/apachespark/apachespark-original.svg` },
+      { name: "Delta Lake", image: "https://avatars.githubusercontent.com/u/28974706?s=200&v=4" },
+      { name: "Google Cloud Platform", image: `${DEVICON}/googlecloud/googlecloud-original.svg` },
+      { name: "Unity Catalog", image: `${ICONIFY}/mdi/database-search.svg?color=${ACCENT}` },
+      { name: "ETL / ELT", image: `${ICONIFY}/mdi/database-arrow-right.svg?color=${ACCENT}` },
+      { name: "CDC", image: `${ICONIFY}/mdi/database-sync.svg?color=${ACCENT}` },
+      { name: "SQL", image: `${DEVICON}/postgresql/postgresql-original.svg` },
     ],
   },
 
   {
     title: "Backend",
     skills: [
-      {
-        name: "Node.js",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original-wordmark.svg",
-      },
-      {
-        name: "Express.js",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original-wordmark.svg",
-      },
-      {
-        name: "Python",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg",
-      },
-      {
-        name: "Django",
-        image: "https://www.svgrepo.com/show/353657/django-icon.svg",
-      },
-      {
-        name: "Flask",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/flask/flask-original.svg",
-      },
-      {
-        name: "PostgreSQL",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg",
-      },
-      {
-        name: "MySQL",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg",
-      },
-      {
-        name: "MongoDB",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg",
-      },
-      {
-        name: "GraphQL",
-        image:
-          "https://seeklogo.com/images/G/graphql-logo-97CBBB6D51-seeklogo.com.png",
-      },
+      { name: "Python", image: `${DEVICON}/python/python-original.svg` },
+      { name: "FastAPI", image: `${DEVICON}/fastapi/fastapi-original.svg` },
+      { name: "Node.js", image: `${DEVICON}/nodejs/nodejs-original-wordmark.svg` },
+      { name: "Express.js", image: `${DEVICON}/express/express-original-wordmark.svg` },
+      { name: "Django", image: `${DEVICON}/django/django-plain.svg` },
+      { name: "Flask", image: `${DEVICON}/flask/flask-original.svg` },
+      { name: "PostgreSQL (pgvector)", image: `${DEVICON}/postgresql/postgresql-original-wordmark.svg` },
+      { name: "MySQL", image: `${DEVICON}/mysql/mysql-original-wordmark.svg` },
+      { name: "MongoDB", image: `${DEVICON}/mongodb/mongodb-original-wordmark.svg` },
+      { name: "GraphQL", image: `${DEVICON}/graphql/graphql-plain.svg` },
     ],
   },
+
+  {
+    title: "Frontend",
+    skills: [
+      { name: "React", image: `${DEVICON}/react/react-original.svg` },
+      { name: "Next.js", image: `${DEVICON}/nextjs/nextjs-original.svg` },
+      { name: "TypeScript", image: `${DEVICON}/typescript/typescript-original.svg` },
+      { name: "Angular", image: `${DEVICON}/angular/angular-original.svg` },
+      { name: "HTML", image: `${DEVICON}/html5/html5-original.svg` },
+      { name: "CSS", image: `${DEVICON}/css3/css3-original.svg` },
+      { name: "JavaScript", image: `${DEVICON}/javascript/javascript-original.svg` },
+      { name: "Bootstrap", image: `${DEVICON}/bootstrap/bootstrap-original.svg` },
+    ],
+  },
+
+  
 
   {
     title: "Cloud & DevOps",
     skills: [
-      {
-        name: "AWS",
-        image:
-          "https://download.logo.wine/logo/Amazon_Web_Services/Amazon_Web_Services-Logo.wine.png",
-      },
-      {
-        name: "Docker",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg",
-      },
-      {
-        name: "Nginx",
-        image: "https://download.logo.wine/logo/Nginx/Nginx-Logo.wine.png",
-      },
-      {
-        name: "AWS Lambda",
-        image:
-          "https://seeklogo.com/images/A/aws-lambda-logo-AE95CFC218-seeklogo.com.png",
-      },
-      {
-        name: "AWS DynamoDB",
-        image:
-          "https://seeklogo.com/images/A/aws-dynamodb-logo-CF7BCC577D-seeklogo.com.png",
-      },
-      {
-        name: "CI/CD",
-        image: "https://cdn-icons-png.flaticon.com/512/1048/1048943.png",
-      },
-    ],
-  },
-
-  {
-    title: "AI & Machine Learning",
-    skills: [
-      {
-        name: "TensorFlow",
-        image:
-          "https://static-00.iconduck.com/assets.00/tensorflow-icon-1911x2048-1m2s54vn.png",
-      },
-      {
-        name: "Scikit Learn",
-        image:
-          "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Scikit_learn_logo_small.svg/2560px-Scikit_learn_logo_small.svg.png",
-      },
-      {
-        name: "Hugging Face Transformers",
-        image: "https://huggingface.co/front/assets/huggingface_logo.svg",
-      },
-      {
-        name: "Amazon Bedrock",
-        image:
-          "https://converteo.com/app/uploads/2024/02/Amazon-Bedrock-2-1330x1064-c-center.jpg",
-      },
-      {
-        name: "Jupyter",
-        image:
-          "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Jupyter_logo.svg/1767px-Jupyter_logo.svg.png",
-      },
+      { name: "AWS", image: `${ICONIFY}/logos/aws.svg` },
+      { name: "Google Cloud Run", image: `${ICONIFY}/logos/google-cloud-run.svg` },
+      { name: "Docker", image: `${DEVICON}/docker/docker-original-wordmark.svg` },
+      { name: "GitHub Actions", image: `${DEVICON}/githubactions/githubactions-original.svg` },
+      { name: "Vercel", image: `${SIMPLE}/vercel/white` },
+      { name: "Nginx", image: `${DEVICON}/nginx/nginx-original.svg` },
+      { name: "AWS Lambda", image: `${ICONIFY}/logos/aws-lambda.svg` },
+      { name: "AWS DynamoDB", image: `${ICONIFY}/logos/aws-dynamodb.svg` },
+      { name: "CI/CD", image: `${ICONIFY}/mdi/infinity.svg?color=${ACCENT}` },
     ],
   },
 
   {
     title: "Tools",
     skills: [
-      {
-        name: "Git",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg",
-      },
-      {
-        name: "GitHub",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg",
-      },
-      {
-        name: "VS Code",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg",
-      },
-      {
-        name: "Postman",
-        image:
-          "https://static-00.iconduck.com/assets.00/postman-icon-497x512-beb7sy75.png",
-      },
-      {
-        name: "Figma",
-        image:
-          "https://s3-alpha.figma.com/hub/file/1481185752/fa4cd070-6a79-4e1b-b079-8b9b76408595-cover.png",
-      },
+      { name: "Git", image: `${DEVICON}/git/git-original.svg` },
+      { name: "GitHub", image: `${SIMPLE}/github/white` },
+      { name: "pytest", image: `${DEVICON}/pytest/pytest-original.svg` },
+      { name: "VS Code", image: `${DEVICON}/vscode/vscode-original.svg` },
+      { name: "Postman", image: `${DEVICON}/postman/postman-original.svg` },
+      { name: "Figma", image: `${DEVICON}/figma/figma-original.svg` },
     ],
   },
 ];
@@ -318,7 +191,7 @@ export const experiences = [
   },
   {
     id: 7,
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDoKgL2K6bJWK1rJBHM9QAy01N2L2aiX8H6A&s",
+    img: WesternLogo,
     role: "Software Engineer",
     company: "Western University",
     date: "May 2025 - August 2025",
@@ -380,7 +253,7 @@ export const experiences = [
   },
   {
     id: 4,
-    img: "https://media.licdn.com/dms/image/C4D0BAQGSi5ChozrPQA/company-logo_200_200/0/1630478722933/westernuai_logo?e=2147483647&v=beta&t=tDoyrlvKYSbxXM9QKI45GOojZCAGPsVuFNA4wI1iR4M",
+    img: WesternAILogo,
     role: "Lead Software Developer",
     company: "Western AI",
     date: "September 2022 - April 2023",
@@ -401,7 +274,7 @@ export const experiences = [
   },
   {
     id: 3,
-    img: "https://media.licdn.com/dms/image/C4E0BAQF4kPFf2nwQGw/company-logo_200_200/0/1631336876249?e=2147483647&v=beta&t=0y2hGejRcPMYXBAeNMRIx2EiSTFqtFtJ_JyQNrNde6g",
+    img: BuckmasterLogo,
     role: "Software Developer",
     company: "The Buckmaster Institute Inc",
     date: "May 2022 - September 2022",
@@ -420,7 +293,7 @@ export const experiences = [
   },
   {
     id: 2,
-    img: "https://media.licdn.com/dms/image/D560BAQFCvWORw4jV9g/company-logo_200_200/0/1696259066115/astro_stem_labs_logo?e=2147483647&v=beta&t=-kKXwLuKfKC-o21bOeJf648KhJRiT2FW2aXfyiaA84I",
+    img: AstroStemLogo,
     role: "Mathematics Teacher",
     company: "Astro STEM Labs",
     date: "July 2020 - August 2021",
@@ -430,7 +303,7 @@ export const experiences = [
   },
   {
     id: 1,
-    img: "https://spiritofmath.com/wp-content/themes/spirit-of-math-v1.5/rsrc/img/spirit-of-math-ico.png",
+    img: SpiritOfMathLogo,
     role: "Teacher Assistant",
     company: "Spirit of Math Schools",
     date: "February 2018 - June 2021",
@@ -448,7 +321,7 @@ export const experiences = [
 export const education = [
   {
     id: 2,
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDoKgL2K6bJWK1rJBHM9QAy01N2L2aiX8H6A&s",
+    img: WesternLogo,
     school: "Western University",
     date: "September 2021 - April 2025",
     grade: "82%",
@@ -457,7 +330,7 @@ export const education = [
   },
   {
     id: 1,
-    img: "https://pbs.twimg.com/profile_images/1829694977/xavier-crest-original_400x400.jpg",
+    img: FXLogo,
     school: "St. Francis Xavier Secondary School",
     date: "September 2017 - June 2021",
     grade: "97%",
@@ -466,7 +339,7 @@ export const education = [
   },
   {
     id: 0,
-    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/International_Baccalaureate_Logo.svg/2048px-International_Baccalaureate_Logo.svg.png",
+    img: IBLogo,
     school: "St. Francis Xavier Secondary School, IB Program",
     date: "September 2019 - June 2021",
     grade: "97%",
@@ -476,6 +349,31 @@ export const education = [
 ];
 
 export const projects = [
+  {
+    id: 26,
+    title: "TenantWise",
+    date: "December 2026",
+    description:
+      "Built and deployed a public RAG assistant for Ontario tenancy law that answers renter questions in plain language, with every claim cited to the Residential Tenancies Act, its regulation, or official Landlord and Tenant Board guides. Combined pgvector semantic search with Postgres full text search through Reciprocal Rank Fusion, routed questions between Claude Haiku and Sonnet, and added PII redaction, an off topic guardrail, and a deterministic citation validator. Built an evaluation harness with a 60 question golden set and an LLM judge calibrated against human labels at 85% agreement, reaching a 0.92 retrieval hit rate and 100% faithfulness at about $0.0025 per answer. Shipped on Google Cloud Run and Vercel through GitHub Actions with Workload Identity Federation, eval gates in CI, and hard spend caps, plus an MCP server so Claude Desktop can search the same corpus.",
+    image: TenantWise,
+    tags: [
+      "Python",
+      "FastAPI",
+      "RAG",
+      "Anthropic Claude",
+      "pgvector",
+      "PostgreSQL",
+      "Next.js",
+      "TypeScript",
+      "MCP",
+      "Google Cloud Run",
+      "GitHub Actions",
+      "LLM Evaluation",
+    ],
+    category: "ai",
+    github: "https://github.com/Jeffano/tenantwise",
+    webapp: "https://tenantwise-iota.vercel.app",
+  },
   {
     id: 25,
     title: "Predicting Lane Boundaries",

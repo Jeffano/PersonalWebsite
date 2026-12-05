@@ -8,34 +8,31 @@
   font-family: "Poppins", sans-serif;
 }
 
+/* Leaves room for the floating navbar when jumping to a section */
+html {
+  scroll-padding-top: 100px;
+}
+
 body {
   margin: 0px !important;
   padding: 0;
-  font-family: "Montserrat", sans-serif;
+  background-color: #FAFAF9; /* matches lightTheme.bg */
 }
 
-/* width */
+/* Scrollbar, matched to the light theme */
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 80px;
+  width: 6px;
 }
 
-/* Track */
 ::-webkit-scrollbar-track {
-  background: #222a35;
+  background: #FAFAF9;
 }
 
-/* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #575c66;
+  background: #D0D2D6;
   border-radius: 6px;
 }
 
-/* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: #626970;
-}
-
-::-webkit-backdrop-filter {
-  blur: 3px saturate(106%);
+  background: #A9ADB4;
 }

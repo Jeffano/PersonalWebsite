@@ -5,31 +5,43 @@ import { Bio } from "../data/constants";
 import { MenuRounded } from "@mui/icons-material";
 
 const Nav = styled.div`
-  background-color: ${({ theme }) => theme.bg};
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
   position: sticky;
   top: 0;
   z-index: 10;
-
+  display: flex;
+  justify-content: center;
+  padding: 16px 16px 0;
+  background: transparent;
+  pointer-events: none;
 `;
+
 const ColorText = styled.div`
   color: ${({ theme }) => theme.primary};
   font-size: 32px;
 `;
 
 const NavbarContainer = styled.div`
+  pointer-events: auto;
   width: 100%;
-  max-width: 1200px;
-  padding: 0 24px;
+  max-width: 1100px;
+  height: 64px;
+  padding: 0 12px 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 1rem;
+  border-radius: 999px;
+  background: ${({ theme }) => theme.card + "B3"};
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid ${({ theme }) => theme.text_primary + "14"};
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  @media screen and (max-width: 768px) {
+    border-radius: 20px;
+    padding: 0 20px;
+  }
 `;
+
 const NavLogo = styled(LinkR)`
   display: flex;
   align-items: center;
@@ -81,19 +93,21 @@ const ButtonContainer = styled.div`
 const GithubButton = styled.a`
   border: 1px solid ${({ theme }) => theme.primary};
   color: ${({ theme }) => theme.primary};
-  justify-content: center;
   display: flex;
   align-items: center;
-  border-radius: 20px;
+  justify-content: center;
+  height: 40px;
+  padding: 0 18px;
+  line-height: 1;
+  border-radius: 999px;
   cursor: pointer;
-  padding: 10px 20px;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
-  transition: all 0.6s ease-in-out;
+  white-space: nowrap;
+  transition: background 0.2s ease-in-out;
   text-decoration: none;
   &:hover {
-    background: ${({ theme }) => theme.primary};
-    color: ${({ theme }) => theme.text_primary};
+    background: ${({ theme }) => theme.primary + "14"};
   }
 `;
 
