@@ -1,26 +1,32 @@
 import { CloseRounded, GitHub, LinkedIn } from "@mui/icons-material";
 import { Modal } from "@mui/material";
+import { motion } from "framer-motion";
 import React from "react";
 import styled from "styled-components";
 
-const Container = styled.div`
+// Animation settings: a soft spring that settles quickly without bouncing.
+const spring = { type: "spring", stiffness: 320, damping: 30 };
+
+const Backdrop = styled(motion.div)`
   width: 100%;
   height: 100%;
   position: absolute;
   top: 0;
   left: 0;
-  background-color: #000000a7;
+  background-color: rgba(17, 24, 39, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: flex;
-  align-items: top;
+  align-items: flex-start;
   justify-content: center;
-  overflow-y: scroll;
-  transition: all 0.5s ease;
+  overflow-y: auto;
+  outline: none;
 `;
 
-const Wrapper = styled.div`
+const Wrapper = styled(motion.div)`
   max-width: 800px;
   width: 100%;
-  border-radius: 16px;
+  border-radius: 20px;
   margin: 50px 12px;
   height: min-content;
   background-color: ${({ theme }) => theme.card};
@@ -29,6 +35,28 @@ const Wrapper = styled.div`
   display: flex;
   flex-direction: column;
   position: relative;
+  box-shadow: 0 24px 64px rgba(17, 24, 39, 0.18);
+`;
+
+const CloseButton = styled.button`
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: ${({ theme }) => theme.text_secondary};
+  background: ${({ theme }) => theme.bgLight};
+  transition: background 0.2s ease, color 0.2s ease;
+  &:hover {
+    color: ${({ theme }) => theme.text_primary};
+    background: ${({ theme }) => theme.text_primary + "14"};
+  }
 `;
 
 const Title = styled.div`
@@ -42,7 +70,7 @@ const Title = styled.div`
   }
 `;
 
-const Date = styled.div`
+const DateText = styled.div`
   font-size: 16px;
   margin: 2px 6px;
   font-weight: 400;
@@ -55,6 +83,7 @@ const Date = styled.div`
 const Desc = styled.div`
   font-size: 16px;
   font-weight: 400;
+  line-height: 1.6;
   color: ${({ theme }) => theme.text_primary};
   margin: 8px 6px;
   @media only screen and (max-width: 600px) {
@@ -67,8 +96,8 @@ const Image = styled.img`
   width: 100%;
   object-fit: cover;
   border-radius: 12px;
-  margin-top: 30px;
-  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.3);
+  margin-top: 40px;
+  border: 1px solid rgba(17, 24, 39, 0.06);
 `;
 
 const Label = styled.div`
@@ -78,7 +107,6 @@ const Label = styled.div`
   margin: 8px 6px;
   @media only screen and (max-width: 600px) {
     font-size: 16px;
-    margin: 8px 6px;
   }
 `;
 
@@ -98,7 +126,7 @@ const Tag = styled.div`
   margin: 4px;
   padding: 4px 8px;
   border-radius: 8px;
-  background-color: ${({ theme }) => theme.primary + 20};
+  background-color: ${({ theme }) => theme.primary + "15"};
   @media only screen and (max-width: 600px) {
     font-size: 12px;
   }
@@ -147,7 +175,7 @@ const MemberName = styled.div`
 const ButtonGroup = styled.div`
   display: flex;
   justify-content: flex-end;
-  margin: 12px 0px;
+  margin: 12px 0px 0px;
   gap: 12px;
 `;
 
@@ -156,77 +184,75 @@ const Button = styled.a`
   text-align: center;
   font-size: 16px;
   font-weight: 600;
-  color: ${({ theme }) => theme.text_primary};
   padding: 12px 16px;
-  border-radius: 8px;
-  background-color: ${({ theme }) => theme.primary};
-  ${({ dull, theme }) =>
-    dull &&
-    `
-        background-color: ${theme.bgLight};
-        color: ${theme.text_secondary};
-        &:hover {
-            background-color: ${({ theme }) => theme.bg + 99};
-        }
-    `}
+  border-radius: 12px;
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.5s ease;
+  transition: filter 0.2s ease, background 0.2s ease;
+  color: ${({ theme }) => theme.white};
+  background-color: ${({ theme }) => theme.primary};
   &:hover {
-    background-color: ${({ theme }) => theme.primary + 99};
+    filter: brightness(1.1);
   }
+  ${({ $dull, theme }) =>
+    $dull &&
+    `
+    color: ${theme.text_primary};
+    background-color: ${theme.bgLight};
+    &:hover {
+      filter: none;
+      background-color: ${theme.text_primary + "14"};
+    }
+  `}
   @media only screen and (max-width: 600px) {
-    font-size: 12px;
+    font-size: 14px;
   }
 `;
 
 const ProjectDetails = ({ openModal, setOpenModal }) => {
   const project = openModal?.project;
+  const close = () => setOpenModal({ state: false, project: null });
+
   return (
-    <Modal
-      open={true}
-      onClose={() => setOpenModal({ state: false, project: null })}
-    >
-      <Container>
-        <Wrapper>
-          <CloseRounded
-            style={{
-              position: "absolute",
-              top: "10px",
-              right: "20px",
-              cursor: "pointer",
-            }}
-            onClick={() => setOpenModal({ state: false, project: null })}
-          />
-          <Image src={project?.image} />
+    <Modal open onClose={close} hideBackdrop>
+      <Backdrop
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.25 }}
+        // Close when the dimmed area (not the window itself) is clicked
+        onClick={(e) => e.target === e.currentTarget && close()}
+      >
+        <Wrapper
+          initial={{ opacity: 0, scale: 0.95, y: 24 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.97, y: 12 }}
+          transition={spring}
+        >
+          <CloseButton onClick={close} aria-label="Close">
+            <CloseRounded fontSize="small" />
+          </CloseButton>
+          <Image src={project?.image} alt={project?.title} />
           <Title>{project?.title}</Title>
-          <Date>{project.date}</Date>
+          <DateText>{project?.date}</DateText>
           <Tags>
-            {project?.tags.map((tag) => (
-              <Tag>{tag}</Tag>
+            {project?.tags?.map((tag) => (
+              <Tag key={tag}>{tag}</Tag>
             ))}
           </Tags>
           <Desc>{project?.description}</Desc>
-          {project.member && (
+          {project?.member && (
             <>
               <Label>Members</Label>
               <Members>
-                {project?.member.map((member) => (
-                  <Member>
-                    <MemberImage src={member.img} />
+                {project.member.map((member, index) => (
+                  <Member key={index}>
+                    <MemberImage src={member.img} alt={member.name} />
                     <MemberName>{member.name}</MemberName>
-                    <a
-                      href={member.github}
-                      target="new"
-                      style={{ textDecoration: "none", color: "inherit" }}
-                    >
+                    <a href={member.github} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>
                       <GitHub />
                     </a>
-                    <a
-                      href={member.linkedin}
-                      target="new"
-                      style={{ textDecoration: "none", color: "inherit" }}
-                    >
+                    <a href={member.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>
                       <LinkedIn />
                     </a>
                   </Member>
@@ -235,16 +261,19 @@ const ProjectDetails = ({ openModal, setOpenModal }) => {
             </>
           )}
           <ButtonGroup>
-            <Button dull href={project?.github} target="new"> View Code </Button>
-            {project?.webapp ? (
-              <Button href={project.webapp} target="_blank">
+            {project?.github && (
+              <Button $dull href={project.github} target="_blank" rel="noopener noreferrer">
+                View Code
+              </Button>
+            )}
+            {project?.webapp && (
+              <Button href={project.webapp} target="_blank" rel="noopener noreferrer">
                 View Live App
               </Button>
-            ) : null}
-
+            )}
           </ButtonGroup>
         </Wrapper>
-      </Container>
+      </Backdrop>
     </Modal>
   );
 };
