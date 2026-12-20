@@ -60,32 +60,52 @@ const ToggleButtonGroup = styled.div`
   border-radius: 12px;
   font-weight: 500;
   margin: 22px 0;
+  /* On phones, show the filters as separate wrapping chips instead of one segmented bar */
   @media (max-width: 768px) {
-    font-size: 12px;
+    border: none;
+    gap: 8px;
+    font-size: 13px;
+    margin: 12px 0;
   }
 `;
 
-const ToggleButton = styled.div`
+const ToggleButton = styled.button`
   padding: 8px 18px;
+  border: none;
   border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   &:hover {
     background: ${({ theme }) => theme.primary + 20};
   }
-  @media (max-width: 768px) {
-    padding: 6px 8px;
-    border-radius: 4px;
-  }
-  ${({ active, theme }) =>
-    active &&
+  ${({ $active, theme }) =>
+    $active &&
     `
     background: ${theme.primary + 20};
   `}
+  @media (max-width: 768px) {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1.5px solid ${({ theme }) => theme.primary + 60};
+    ${({ $active, theme }) =>
+      $active &&
+      `
+      background: ${theme.primary};
+      border-color: ${theme.primary};
+      color: ${theme.white};
+    `}
+  }
 `;
 
 const Divider = styled.div`
   width: 1.5px;
   background: ${({ theme }) => theme.primary};
+  @media (max-width: 768px) {
+    display: none;
+  }
 `;
 
 const CardContainer = styled.div`
@@ -125,7 +145,8 @@ const Projects = ({ openModal, setOpenModal }) => {
             <React.Fragment key={filter.value}>
               {index > 0 && <Divider />}
               <ToggleButton
-                active={toggle === filter.value}
+                $active={toggle === filter.value}
+                type="button"
                 onClick={() => setToggle(filter.value)}
               >
                 {filter.label}

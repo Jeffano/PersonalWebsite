@@ -2,7 +2,8 @@ import React from "react";
 import styled from "styled-components";
 
 const Card = styled.div`
-  width: 330px;
+  width: 100%;
+  max-width: 330px;
   height: 490px;
   cursor: pointer;
   overflow: hidden;

@@ -1,68 +1,89 @@
-import React, { useState } from "react";
-import { Link as LinkR } from "react-router-dom";
-import styled, { useTheme } from "styled-components";
+import React, { useEffect, useRef, useState } from "react";
+import styled from "styled-components";
 import { Bio } from "../data/constants";
-import { MenuRounded } from "@mui/icons-material";
+import { CloseRounded, GitHub, MenuRounded } from "@mui/icons-material";
 
-const Nav = styled.div`
+// Below this width the links collapse into the hamburger menu.
+const MOBILE_BREAKPOINT = 900;
+const mobile = `@media screen and (max-width: ${MOBILE_BREAKPOINT}px)`;
+
+const LINKS = ["About", "Skills", "Experience", "Projects", "Education"];
+
+const Nav = styled.nav`
   position: sticky;
   top: 0;
   z-index: 10;
   display: flex;
   justify-content: center;
   padding: 16px 16px 0;
-  background: transparent;
   pointer-events: none;
+  ${mobile} {
+    padding: 10px 12px 0;
+  }
 `;
 
-const ColorText = styled.div`
-  color: ${({ theme }) => theme.primary};
-  font-size: 32px;
-`;
-
-const NavbarContainer = styled.div`
+const Bar = styled.div`
+  position: relative;
   pointer-events: auto;
   width: 100%;
   max-width: 1100px;
+`;
+
+const NavbarContainer = styled.div`
   height: 64px;
   padding: 0 12px 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 1rem;
+  gap: 16px;
   border-radius: 999px;
-  background: ${({ theme }) => theme.card + "B3"};
+  background: ${({ theme }) => theme.card + "CC"};
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   border: 1px solid ${({ theme }) => theme.text_primary + "14"};
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-  @media screen and (max-width: 768px) {
-    border-radius: 20px;
-    padding: 0 20px;
+  transition: border-radius 0.2s ease;
+  ${mobile} {
+    height: 56px;
+    padding: 0 6px 0 18px;
+    border-radius: ${({ $isOpen }) => ($isOpen ? "20px 20px 0 0" : "999px")};
   }
 `;
 
-const NavLogo = styled(LinkR)`
+const NavLogo = styled.a`
   display: flex;
   align-items: center;
-  width: 80%;
-  padding: 0 6px;
+  flex-shrink: 0;
   font-weight: 500;
   font-size: 18px;
   text-decoration: none;
-  color: inherit;
+  white-space: nowrap;
+  color: ${({ theme }) => theme.text_primary};
+  ${mobile} {
+    font-size: 16px;
+  }
+`;
+
+const Accent = styled.span`
+  color: ${({ theme }) => theme.primary};
+`;
+
+const Bracket = styled(Accent)`
+  font-size: 28px;
+  line-height: 1;
+  margin: 0 2px;
+  ${mobile} {
+    font-size: 22px;
+  }
 `;
 
 const NavItems = styled.ul`
-  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 32px;
-  padding: 0 6px;
+  gap: 28px;
   list-style: none;
-
-  @media screen and (max-width: 768px) {
+  ${mobile} {
     display: none;
   }
 `;
@@ -70,23 +91,10 @@ const NavItems = styled.ul`
 const NavLink = styled.a`
   color: ${({ theme }) => theme.text_primary};
   font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
   text-decoration: none;
+  transition: color 0.2s ease-in-out;
   &:hover {
     color: ${({ theme }) => theme.primary};
-  }
-`;
-
-const ButtonContainer = styled.div`
-  width: 80%;
-  height: 100%;
-  display: flex;
-  justify-content: end;
-  align-items: center;
-  padding: 0 6px;
-  @media screen and (max-width: 768px) {
-    display: none;
   }
 `;
 
@@ -96,116 +104,182 @@ const GithubButton = styled.a`
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
   height: 40px;
   padding: 0 18px;
-  line-height: 1;
   border-radius: 999px;
-  cursor: pointer;
   font-size: 15px;
   font-weight: 500;
   white-space: nowrap;
-  transition: background 0.2s ease-in-out;
   text-decoration: none;
+  transition: background 0.2s ease-in-out;
   &:hover {
     background: ${({ theme }) => theme.primary + "14"};
   }
-`;
-
-const MobileIcon = styled.div`
-  height: 100%;
-  display: flex;
-  align-items: center;
-  color: ${({ theme }) => theme.text_primary};
-  display: none;
-  @media screen and (max-width: 768px) {
-    display: block;
+  ${mobile} {
+    display: none;
   }
 `;
 
-const MobileMenu = styled.ul`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 16px;
-  padding: 0 6px;
-  list-style: none;
-  width: 100%;
-  padding: 12px 40px 24px 40px;
-  background: ${({ theme }) => theme.card_light + 99};
-  position: absolute;
-  top: 80px;
-  right: 0;
+const MenuButton = styled.button`
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: ${({ theme }) => theme.text_primary};
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  &:active {
+    background: ${({ theme }) => theme.primary + "14"};
+  }
+  ${mobile} {
+    display: flex;
+  }
+`;
 
-  transition: all 0.6s ease-in-out;
-  transform: ${({ isOpen }) =>
-    isOpen ? "translateY(0)" : "translateY(-100%)"};
+const MobileMenu = styled.div`
+  display: none;
+  ${mobile} {
+    display: flex;
+  }
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  padding: 8px 12px 16px;
+  background: ${({ theme }) => theme.card};
+  border: 1px solid ${({ theme }) => theme.text_primary + "14"};
+  border-top: none;
   border-radius: 0 0 20px 20px;
-  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.2);
-  opacity: ${({ isOpen }) => (isOpen ? "100%" : "0")};
-  z-index: ${({ isOpen }) => (isOpen ? "1000" : "-1000")};
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1);
+  transform-origin: top;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
+  transform: ${({ $isOpen }) =>
+    $isOpen ? "translateY(0)" : "translateY(-8px)"};
+  visibility: ${({ $isOpen }) => ($isOpen ? "visible" : "hidden")};
+`;
+
+const MobileLink = styled.a`
+  padding: 14px 12px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+  color: ${({ theme }) => theme.text_primary};
+  -webkit-tap-highlight-color: transparent;
+  &:active {
+    background: ${({ theme }) => theme.primary + "14"};
+    color: ${({ theme }) => theme.primary};
+  }
+`;
+
+const MobileGithubButton = styled.a`
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  background: ${({ theme }) => theme.primary};
+  color: ${({ theme }) => theme.white};
 `;
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const theme = useTheme();
+  const barRef = useRef(null);
+
+  // Close the menu on outside tap, Escape, or when resizing up to desktop.
+  useEffect(() => {
+    if (!isOpen) return;
+    const onPointer = (e) => {
+      if (barRef.current && !barRef.current.contains(e.target)) setIsOpen(false);
+    };
+    const onKey = (e) => e.key === "Escape" && setIsOpen(false);
+    const onResize = () =>
+      window.innerWidth > MOBILE_BREAKPOINT && setIsOpen(false);
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [isOpen]);
+
+  const close = () => setIsOpen(false);
+
   return (
     <Nav>
-      <NavbarContainer>
-        <NavLogo to="/">
-          <ColorText>&lt;</ColorText>Jeffano
-          <div style={{ color: theme.primary }}>/</div>John
-          <ColorText>&gt;</ColorText>
-        </NavLogo>
+      <Bar ref={barRef}>
+        <NavbarContainer $isOpen={isOpen}>
+          <NavLogo href="#About" onClick={close}>
+            <Bracket>&lt;</Bracket>Jeffano<Accent>/</Accent>John
+            <Bracket>&gt;</Bracket>
+          </NavLogo>
 
-        <MobileIcon onClick={() => setIsOpen(!isOpen)}>
-          <MenuRounded style={{ color: "inherit" }} />
-        </MobileIcon>
+          <NavItems>
+            {LINKS.map((link) => (
+              <li key={link}>
+                <NavLink href={`#${link}`}>{link}</NavLink>
+              </li>
+            ))}
+          </NavItems>
 
-        <NavItems>
-          <NavLink href="#About">About</NavLink>
-          <NavLink href="#Skills">Skills</NavLink>
-          <NavLink href="#Experience">Experience</NavLink>
-          <NavLink href="#Projects">Projects</NavLink>
-          <NavLink href="#Education">Education</NavLink>
-        </NavItems>
-
-        {isOpen && (
-          <MobileMenu isOpen={isOpen}>
-            <NavLink onClick={() => setIsOpen(!isOpen)} href="#About">
-              About
-            </NavLink>
-            <NavLink onClick={() => setIsOpen(!isOpen)} href="#Skills">
-              Skills
-            </NavLink>
-            <NavLink onClick={() => setIsOpen(!isOpen)} href="#Experience">
-              Experience
-            </NavLink>
-            <NavLink onClick={() => setIsOpen(!isOpen)} href="#Projects">
-              Projects
-            </NavLink>
-            <NavLink onClick={() => setIsOpen(!isOpen)} href="#Education">
-              Education
-            </NavLink>
-            <GithubButton
-              href={Bio.github}
-              target="_Blank"
-              style={{
-                background: theme.primary,
-                color: theme.text_primary,
-              }}
-            >
-              Github Profile
-            </GithubButton>
-          </MobileMenu>
-        )}
-
-        <ButtonContainer>
-          <GithubButton href={Bio.github} target="_Blank">
-            Github Profile
+          <GithubButton
+            href={Bio.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <GitHub fontSize="small" />
+            GitHub
           </GithubButton>
-        </ButtonContainer>
-      </NavbarContainer>
+
+          <MenuButton
+            type="button"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setIsOpen((open) => !open)}
+          >
+            {isOpen ? <CloseRounded /> : <MenuRounded />}
+          </MenuButton>
+        </NavbarContainer>
+
+        <MobileMenu id="mobile-menu" $isOpen={isOpen} aria-hidden={!isOpen}>
+          {LINKS.map((link) => (
+            <MobileLink
+              key={link}
+              href={`#${link}`}
+              onClick={close}
+              tabIndex={isOpen ? 0 : -1}
+            >
+              {link}
+            </MobileLink>
+          ))}
+          <MobileGithubButton
+            href={Bio.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={close}
+            tabIndex={isOpen ? 0 : -1}
+          >
+            <GitHub fontSize="small" />
+            GitHub Profile
+          </MobileGithubButton>
+        </MobileMenu>
+      </Bar>
     </Nav>
   );
 };

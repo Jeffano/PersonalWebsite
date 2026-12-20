@@ -6,8 +6,9 @@ import { Tilt } from "react-tilt";
 const Container = styled.div`
 display: flex;
 flex-direction: column;
-justify-content-center;
+justify-content: center;
 position: relative;
+padding: 0 16px;
 z-index: 1;
 align-items: center;
 `;
@@ -54,6 +55,9 @@ const SkillsContainer = styled.div`
   margin-top: 20px;
   gap: 50px;
   justify-content: center;
+  @media (max-width: 768px) {
+    gap: 24px;
+  }
 `;
 const Skill = styled.div`
   width: 100%;
@@ -65,13 +69,11 @@ const Skill = styled.div`
   padding: 18px 36px;
 
   @media (max-width: 768px) {
-    max-width: 400px;
-    padding: 10px 36px;
+    padding: 16px 20px;
   }
 
   @media (max-width: 500px) {
-    max-width: 330px;
-    padding: 10px 36px;
+    padding: 14px 14px;
   }
 `;
 
@@ -81,6 +83,10 @@ const SkillTitle = styled.div`
   margin-bottom: 20px;
   text-align: center;
   color: ${({ theme }) => theme.text_secondary};
+  @media (max-width: 500px) {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
 `;
 
 const SkillList = styled.div`
@@ -132,8 +138,8 @@ const Skills = () => {
 
         <SkillsContainer>
           {skills.map((skill, index) => (
-            <Tilt>
-              <Skill key={`skill-${index}`}>
+            <Tilt key={`skill-${index}`} style={{ width: "100%", maxWidth: 500 }}>
+              <Skill>
                 <SkillTitle>{skill.title}</SkillTitle>
                 <SkillList>
                   {skill.skills.map((item, index_x) => (

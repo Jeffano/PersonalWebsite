@@ -9,7 +9,8 @@ const Container = styled.div`
 margin-top: 100px;
 display: flex;
 flex-direction: column;
-justify-content-center;
+justify-content: center;
+padding: 0 16px;
 position: relative;
 z-index: 1;
 align-items: center;
