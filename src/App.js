@@ -1,62 +1,48 @@
-import styled, { ThemeProvider } from "styled-components";
-import { lightTheme } from "./utils/Themes";
-import Navbar from "./components/Navbar";
-import { BrowserRouter } from "react-router-dom";
-import Hero from "./components/sections/Hero";
-import Skills from "./components/sections/Skills";
-import { AnimatePresence } from "framer-motion";
-import Education from "./components/sections/Education";
-import Experience from "./components/sections/Experience";
-import Projects from "./components/sections/Projects";
-import Contact from "./components/sections/Contact";
-import Footer from "./components/sections/Footer";
-import ProjectDetails from "./components/Dialog/ProjectDetails";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ThemeProvider } from "styled-components";
+import { MotionConfig } from "framer-motion";
+import { darkTheme, lightTheme } from "./utils/Themes";
+import { OSProvider } from "./components/os/OSContext";
+import Desktop from "./components/os/Desktop";
 
-const Body = styled.div`
-  background-color: ${({ theme }) => theme.bg};
-  width: 100%;
-  overflow-x: hidden;
-  /* "hidden" also makes this a scroll box, which flashes a second scrollbar while projects are filtered */
-  overflow-x: clip;
-  position: relative;
-`;
+const THEME_KEY = "theme";
 
-const Wrapper = styled.div`
-  padding-bottom: 100px;
-  width: 100%;
-`;
+const initialTheme = () => {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved) return saved;
+  } catch {
+    // Storage can be blocked; fall through to the system setting
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+};
 
 function App() {
-  const [openModal, setOpenModal] = useState({ state: false, project: null });
-  return (
-    <ThemeProvider theme={lightTheme}>
-      <BrowserRouter>
-        <Navbar />
-        <Body>
-          <Hero />
-          <Wrapper>
-            <Skills />
-            <Experience />
-          </Wrapper>
-          <Projects openModal={openModal} setOpenModal={setOpenModal} />
-          <Wrapper style={{ paddingBottom: 0 }}>
-            <Education />
-            <Contact />
-          </Wrapper>
-          <Footer />
+  const [theme, setTheme] = useState(initialTheme);
 
-          {/* Keeps the pop-up mounted until its closing animation ends */}
-          <AnimatePresence>
-            {openModal.state && (
-              <ProjectDetails
-                openModal={openModal}
-                setOpenModal={setOpenModal}
-              />
-            )}
-          </AnimatePresence>
-        </Body>
-      </BrowserRouter>
+  useEffect(() => {
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // The choice just won't persist
+    }
+  };
+
+  return (
+    <ThemeProvider theme={theme === "dark" ? darkTheme : lightTheme}>
+      <MotionConfig reducedMotion="user">
+        <OSProvider toggleTheme={toggleTheme}>
+          <Desktop />
+        </OSProvider>
+      </MotionConfig>
     </ThemeProvider>
   );
 }

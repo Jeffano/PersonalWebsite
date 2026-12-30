@@ -15,26 +15,25 @@ Linting uses CRA's built-in ESLint config (`react-app`). Warnings show up in `np
 
 ## Architecture
 
-This is a single-page portfolio site. Nothing in it is a route: [src/App.js](src/App.js) renders every section in order (Hero → Skills → Experience → Projects → Education → Contact → Footer). The navbar links to them with hash anchors (`#About`, `#Skills`, …), which match the `id` on each section's root `Container`.
+This is a single-page portfolio styled as a macOS-like desktop. Each section is an "app" that opens in its own window. There is no router; a URL hash such as `#projects` opens that app.
 
-**Content lives in data, not in components.** Almost all text and content (bio, skills, experiences, education, projects) is in [src/data/constants.js](src/data/constants.js), and the section components only map over those arrays. To add or change portfolio content, edit that file:
+**Content lives in data, not in components.** Almost all text and content (bio, skills, experiences, education, projects) is in [src/data/constants.js](src/data/constants.js), and the apps only map over it. To add or change portfolio content, edit that file:
 - Project and experience images are imported at the top of `constants.js` from `src/images/`. Some logos are remote URLs instead.
 - Skill icons are built from CDN base URLs (devicon, iconify, simpleicons) defined in `constants.js`.
-- Each project's `category` must match one of the `FILTERS` values in [src/components/sections/Projects.jsx](src/components/sections/Projects.jsx) (`ai`, `web-app`, `ml`, `python`, `java`). A project with any other category shows up only under "All".
+- Each project's `category` must match a `FOLDERS` value in [src/components/apps/Projects.jsx](src/components/apps/Projects.jsx). Any other category shows up only under "All Projects".
+- Each skill group `title` maps to an icon and color in `BADGES` in [src/components/apps/Skills.jsx](src/components/apps/Skills.jsx); unknown titles get a default.
+- Experience `date` must look like `"May 2024 - August 2024"` or end in `"Present"`: the timeline bars are computed from it.
 - New entries go at the top of each array, with a higher `id` (newest first).
 
-**Styling:** components use styled-components, reading colors from the theme. [src/utils/Themes.js](src/utils/Themes.js) defines `lightTheme` (the one in use) and `darkTheme`. To get a translucent color, components append hex alpha to a theme color (e.g. `theme.primary + "15"`), so theme colors must stay 6-digit hex strings. Some color values are hardcoded from the palette (`#F0EFE0`, `#83D7EA`, `#4688BD`, `#304B8E`), for example `ACCENT` and the simpleicons URLs in `constants.js`, `HeroBgAnimation`, and `index.css`. If you change the primary color, update these too. MUI is used only for some icons and the modal.
+**Desktop shell** ([src/components/os/](src/components/os/)):
+- `apps.js` is the app registry (id, name, component, default window size). To add an app, add it there and give it an icon in `AppIcon.jsx`.
+- `OSContext.jsx` holds window state: `order` (back to front) and `windows` (minimized, zoomed, payload). `open(id, payload)` opens an app; the payload deep-links into it, e.g. `{ projectId }`, `{ experienceId }`, `{ group }`.
+- `Window.jsx` handles dragging, resizing and the open/minimize animations. Position and size are local to it. Any element with `data-drag` in an app moves the window.
+- `Spotlight.jsx` is the search (Cmd/Ctrl+K) over apps, projects, experience and skills.
+- At or below `MOBILE_BREAKPOINT` (`layout.js`) windows fill the screen and cannot be dragged.
 
-**Timelines:** Experience and Education both render through [src/components/cards/TimelineItem.jsx](src/components/cards/TimelineItem.jsx); `ExperienceCard` and `EducationCard` only map data fields to its props.
+**Apps** ([src/components/apps/](src/components/apps/)): each has its own look (Projects is a Finder, Skills is System Settings, Experience is a timeline, Education is a bookshelf, Contact composes a `mailto:`, Terminal takes commands). Shared pieces are in `ui.jsx`. Apps respond to *window* width through container queries (`NARROW`), not media queries. A toolbar with no sidebar needs `$lights` to leave room for the window buttons.
 
-**Load more:** Experience and Projects first show only their newest entries (`INITIAL_COUNT` in each section file; Projects shows fewer on phones). The button and height animation are shared in [src/components/LoadMore.jsx](src/components/LoadMore.jsx).
+**Styling:** styled-components, reading colors from `lightTheme` / `darkTheme` in [src/utils/Themes.js](src/utils/Themes.js). `App.js` picks the theme (saved choice, then system setting). Some palette colors (`#F0EFE0`, `#83D7EA`, `#4688BD`, `#304B8E`) are hardcoded in `Wallpaper.jsx`, `AppIcon.jsx`, `constants.js` (`ACCENT` and simpleicons URLs) and `index.css`. Style props that shouldn't reach the DOM use transient `$` props.
 
-**Glass:** the navbar and the project filter bar share the liquid glass mixins in [src/utils/glass.js](src/utils/glass.js).
-
-**Navbar:** [src/components/Navbar.jsx](src/components/Navbar.jsx) collapses to a hamburger dropdown below `MOBILE_BREAKPOINT` (900px); its link list comes from the `LINKS` array, which must match section ids. Style props that shouldn't reach the DOM use styled-components transient `$` props (e.g. `$isOpen`, `$active`).
-
-**Project modal:** `App.js` holds the `openModal` state (`{ state, project }`) and passes it down through `Projects` → `ProjectCard`. Clicking a card opens [src/components/Dialog/ProjectDetails.jsx](src/components/Dialog/ProjectDetails.jsx), an MUI `Modal` animated with framer-motion. It must stay a direct child of the `<AnimatePresence>` in `App.js`, or its closing animation will not play.
-
-**3D:** [src/components/canvas/Earth.jsx](src/components/canvas/Earth.jsx) (react-three-fiber/drei, loads `/planet/scene.gltf` from `public/planet/`) exists but is currently unused. `HeroBgAnimation` (an animated Hero background) also exists but is currently unused.
-
-`@emailjs/browser` and `emailjs` are listed as dependencies, but the code does not use them.
+**Unused:** `src/components/canvas/Earth.jsx`, `HeroBgAnimation` and `src/utils/motion.js` exist but nothing imports them. Several dependencies are also unused, including MUI, three.js, react-router-dom, emailjs, react-tilt and typewriter-effect.

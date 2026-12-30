@@ -60,6 +60,7 @@ export const Bio = {
   ],
   description:
     "I am a Software and AI Engineer who builds reliable, scalable systems where data, cloud, and AI come together. My work spans AI agents and intelligent applications, data platform engineering, backend and full stack development, and CI/CD automation. I enjoy taking complex, manual processes and turning them into clean, production ready solutions that make people's work faster and easier. I am always learning, and I care about building software that is thoughtfully designed, dependable, and genuinely useful.",
+  email: "jeffanojohn@gmail.com",
   github: "https://github.com/Jeffano",
   resume:
     "",

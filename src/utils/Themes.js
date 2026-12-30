@@ -1,26 +1,40 @@
-export const darkTheme = {
-  bg: "#0F1115",           // near black, slightly cool
-  bgLight: "#171A21",
-  primary: "#83D7EA",      // palette sky blue
-  text_primary: "#E6E8EB",
-  text_secondary: "#9AA0A9",
-  card: "#15181E",
-  card_light: "#1A1E25",
-  button: "#83D7EA",
-  white: "#FFFFFF",
-  black: "#000000",
-};
-
 // Palette: #F0EFE0 cream, #83D7EA sky, #4688BD blue, #304B8E navy
 export const lightTheme = {
-  bg: "#F0EFE0",           // cream
-  bgLight: "#E6E5D3",
-  primary: "#304B8E",      // navy, dark enough to read on cream
-  text_primary: "#17233F",
-  text_secondary: "#4A5672",
-  card: "#FBFAF3",           // soft ivory
-  card_light: "#F8F7EF",
-  button: "#304B8E",
-  white: "#FFFFFF",
-  black: "#000000",
+  name: "light",
+  accent: "#304B8E",
+  accentText: "#FFFFFF",
+  accentSoft: "rgba(48, 75, 142, 0.12)",
+  text: "#17233F",
+  text2: "#56607A",
+  window: "#FBFAF3",
+  sidebar: "rgba(236, 236, 224, 0.82)",
+  card: "#FFFFFF",
+  field: "rgba(23, 35, 63, 0.07)",
+  hover: "rgba(23, 35, 63, 0.06)",
+  line: "rgba(23, 35, 63, 0.12)",
+  bar: "rgba(251, 250, 243, 0.62)",
+  popover: "rgba(251, 250, 243, 0.9)",
+  rim: "rgba(255, 255, 255, 0.6)",
+  shadow: "0 24px 70px rgba(16, 28, 66, 0.38), 0 0 0 0.5px rgba(16, 28, 66, 0.3)",
+  shadowIdle: "0 10px 30px rgba(16, 28, 66, 0.22), 0 0 0 0.5px rgba(16, 28, 66, 0.22)",
+};
+
+export const darkTheme = {
+  name: "dark",
+  accent: "#83D7EA",
+  accentText: "#0E1730",
+  accentSoft: "rgba(131, 215, 234, 0.16)",
+  text: "#EDF0F7",
+  text2: "#A3ACC2",
+  window: "#1A2035",
+  sidebar: "rgba(30, 38, 63, 0.82)",
+  card: "#232B45",
+  field: "rgba(255, 255, 255, 0.09)",
+  hover: "rgba(255, 255, 255, 0.07)",
+  line: "rgba(255, 255, 255, 0.12)",
+  bar: "rgba(20, 27, 50, 0.6)",
+  popover: "rgba(30, 38, 63, 0.92)",
+  rim: "rgba(255, 255, 255, 0.16)",
+  shadow: "0 24px 70px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(255, 255, 255, 0.2)",
+  shadowIdle: "0 10px 30px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.14)",
 };
