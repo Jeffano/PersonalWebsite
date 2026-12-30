@@ -34,27 +34,26 @@ function App() {
       <BrowserRouter>
         <Navbar />
         <Body>
-          <AnimatePresence>
-            <div>
-              <Hero />
-              <Wrapper>
-                <Skills />
-                <Experience />
-              </Wrapper>
-              <Projects openModal={openModal} setOpenModal={setOpenModal} />
-              <Wrapper style={{ paddingBottom: 0 }}>
-                <Education />
-                <Contact />
-              </Wrapper>
-              <Footer />
+          <Hero />
+          <Wrapper>
+            <Skills />
+            <Experience />
+          </Wrapper>
+          <Projects openModal={openModal} setOpenModal={setOpenModal} />
+          <Wrapper style={{ paddingBottom: 0 }}>
+            <Education />
+            <Contact />
+          </Wrapper>
+          <Footer />
 
-              {openModal.state && (
-                <ProjectDetails
-                  openModal={openModal}
-                  setOpenModal={setOpenModal}
-                />
-              )}
-            </div>
+          {/* Keeps the pop-up mounted until its closing animation ends */}
+          <AnimatePresence>
+            {openModal.state && (
+              <ProjectDetails
+                openModal={openModal}
+                setOpenModal={setOpenModal}
+              />
+            )}
           </AnimatePresence>
         </Body>
       </BrowserRouter>

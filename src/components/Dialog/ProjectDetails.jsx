@@ -1,278 +1,273 @@
-import { CloseRounded, GitHub, LinkedIn } from "@mui/icons-material";
+import {
+  ArrowOutwardRounded,
+  CloseRounded,
+  GitHub,
+  PlayArrowRounded,
+} from "@mui/icons-material";
 import { Modal } from "@mui/material";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import React from "react";
 import styled from "styled-components";
+import { glass } from "../../utils/glass";
 
-// Animation settings: a soft spring that settles quickly without bouncing.
-const spring = { type: "spring", stiffness: 320, damping: 30 };
+// The exit animations only play because App.js wraps this component in <AnimatePresence>
+const BACKDROP_MOTION = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1, transition: { duration: 0.25 } },
+  exit: { opacity: 0, transition: { duration: 0.3, ease: "easeInOut" } },
+};
+
+const PANEL_MOTION = {
+  initial: { opacity: 0, scale: 0.94, y: 32 },
+  animate: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: { type: "spring", duration: 0.5, bounce: 0.15 },
+  },
+  exit: {
+    opacity: 0,
+    scale: 0.94,
+    y: 32,
+    transition: { duration: 0.28, ease: [0.4, 0, 0.7, 0.2] },
+  },
+};
 
 const Backdrop = styled(motion.div)`
-  width: 100%;
-  height: 100%;
   position: absolute;
-  top: 0;
-  left: 0;
-  background-color: rgba(17, 24, 39, 0.35);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  overflow-y: auto;
-  outline: none;
-`;
-
-const Wrapper = styled(motion.div)`
-  max-width: 800px;
-  width: 100%;
-  border-radius: 20px;
-  margin: 50px 12px;
-  height: min-content;
-  background-color: ${({ theme }) => theme.card};
-  color: ${({ theme }) => theme.text_primary};
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  box-shadow: 0 24px 64px rgba(17, 24, 39, 0.18);
-`;
-
-const CloseButton = styled.button`
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: none;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 24px;
+  outline: none;
+  background-color: ${({ theme }) => theme.text_primary + "59"};
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  @media (max-width: 600px) {
+    padding: 12px;
+  }
+`;
+
+const Panel = styled(motion.div)`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 720px;
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid ${({ theme }) => theme.primary + "1A"};
+  background-color: ${({ theme }) => theme.card};
+  box-shadow: 0 24px 64px ${({ theme }) => theme.text_primary + "33"};
+`;
+
+// Scrolls on its own so the close button and links stay in view
+const Body = styled.div`
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+`;
+
+const CloseButton = styled.button`
+  ${glass}
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
   cursor: pointer;
-  color: ${({ theme }) => theme.text_secondary};
-  background: ${({ theme }) => theme.bgLight};
+  color: ${({ theme }) => theme.primary};
   transition: background 0.2s ease, color 0.2s ease;
-  &:hover {
-    color: ${({ theme }) => theme.text_primary};
-    background: ${({ theme }) => theme.text_primary + "14"};
-  }
-`;
-
-const Title = styled.div`
-  font-size: 28px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.text_primary};
-  margin: 8px 6px 0px 6px;
-  @media only screen and (max-width: 600px) {
-    font-size: 24px;
-    margin: 6px 6px 0px 6px;
-  }
-`;
-
-const DateText = styled.div`
-  font-size: 16px;
-  margin: 2px 6px;
-  font-weight: 400;
-  color: ${({ theme }) => theme.text_secondary};
-  @media only screen and (max-width: 768px) {
-    font-size: 12px;
-  }
-`;
-
-const Desc = styled.div`
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.6;
-  color: ${({ theme }) => theme.text_primary};
-  margin: 8px 6px;
-  @media only screen and (max-width: 600px) {
-    font-size: 14px;
-    margin: 6px 6px;
+  @media (hover: hover) {
+    &:hover {
+      background: ${({ theme }) => theme.primary};
+      color: ${({ theme }) => theme.bg};
+    }
   }
 `;
 
 const Image = styled.img`
+  display: block;
   width: 100%;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 12px;
-  margin-top: 40px;
-  border: 1px solid rgba(17, 24, 39, 0.06);
+  object-position: top;
+  border-radius: 14px;
+  background-color: ${({ theme }) => theme.white};
 `;
 
-const Label = styled.div`
-  font-size: 20px;
+const Content = styled.div`
+  padding: 22px 16px 12px;
+  @media (max-width: 600px) {
+    padding: 18px 8px 8px;
+  }
+`;
+
+const DateText = styled.div`
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: ${({ theme }) => theme.text_secondary};
+`;
+
+const Title = styled.h2`
+  margin-top: 4px;
+  font-size: 26px;
   font-weight: 600;
-  color: ${({ theme }) => theme.text_primary};
-  margin: 8px 6px;
-  @media only screen and (max-width: 600px) {
-    font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: ${({ theme }) => theme.primary};
+  @media (max-width: 600px) {
+    font-size: 21px;
+  }
+`;
+
+const Desc = styled.p`
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: ${({ theme }) => theme.text_secondary};
+  @media (max-width: 600px) {
+    font-size: 14px;
   }
 `;
 
 const Tags = styled.div`
   display: flex;
   flex-wrap: wrap;
-  margin: 8px 0px;
-  @media only screen and (max-width: 600px) {
-    margin: 4px 0px;
-  }
+  gap: 6px;
+  margin-top: 18px;
 `;
 
 const Tag = styled.div`
-  font-size: 14px;
-  font-weight: 400;
-  color: ${({ theme }) => theme.primary};
-  margin: 4px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  background-color: ${({ theme }) => theme.primary + "15"};
-  @media only screen and (max-width: 600px) {
-    font-size: 12px;
-  }
-`;
-
-const Members = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin: 12px 6px;
-  @media only screen and (max-width: 600px) {
-    margin: 4px 6px;
-  }
-`;
-
-const Member = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 12px;
-`;
-
-const MemberImage = styled.img`
-  width: 50px;
-  height: 50px;
-  object-fit: cover;
-  border-radius: 50%;
-  margin-bottom: 4px;
-  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.3);
-  @media only screen and (max-width: 600px) {
-    width: 32px;
-    height: 32px;
-  }
-`;
-
-const MemberName = styled.div`
-  font-size: 16px;
+  padding: 3px 11px;
+  font-size: 12px;
   font-weight: 500;
-  width: 200px;
-  color: ${({ theme }) => theme.text_primary};
-  @media only screen and (max-width: 600px) {
-    font-size: 14px;
-  }
+  border-radius: 999px;
+  color: ${({ theme }) => theme.primary};
+  border: 1px solid ${({ theme }) => theme.primary + "33"};
 `;
 
-const ButtonGroup = styled.div`
+const Actions = styled.div`
+  flex-shrink: 0;
   display: flex;
-  justify-content: flex-end;
-  margin: 12px 0px 0px;
-  gap: 12px;
+  gap: 10px;
+  padding: 16px 28px;
+  border-top: 1px solid ${({ theme }) => theme.primary + "1A"};
+  @media (max-width: 600px) {
+    padding: 12px;
+  }
 `;
 
 const Button = styled.a`
-  width: 100%;
-  text-align: center;
-  font-size: 16px;
-  font-weight: 600;
-  padding: 12px 16px;
-  border-radius: 12px;
-  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
   text-decoration: none;
-  transition: filter 0.2s ease, background 0.2s ease;
-  color: ${({ theme }) => theme.white};
-  background-color: ${({ theme }) => theme.primary};
-  &:hover {
-    filter: brightness(1.1);
+  border-radius: 999px;
+  border: 1px solid ${({ theme }) => theme.primary};
+  color: ${({ theme, $outlined }) => ($outlined ? theme.primary : theme.bg)};
+  background: ${({ theme, $outlined }) =>
+    $outlined ? "transparent" : theme.primary};
+  transition: background 0.2s ease, color 0.2s ease;
+  svg {
+    font-size: 18px;
   }
-  ${({ $dull, theme }) =>
-    $dull &&
-    `
-    color: ${theme.text_primary};
-    background-color: ${theme.bgLight};
+  @media (hover: hover) {
     &:hover {
-      filter: none;
-      background-color: ${theme.text_primary + "14"};
+      color: ${({ theme, $outlined }) =>
+        $outlined ? theme.bg : theme.primary};
+      background: ${({ theme, $outlined }) =>
+        $outlined ? theme.primary : "transparent"};
     }
-  `}
-  @media only screen and (max-width: 600px) {
-    font-size: 14px;
+  }
+  @media (max-width: 600px) {
+    flex: 1;
+    padding: 0 12px;
   }
 `;
 
+const isVideo = (url) => /youtu\.?be/.test(url);
+
 const ProjectDetails = ({ openModal, setOpenModal }) => {
-  const project = openModal?.project;
+  const reduceMotion = useReducedMotion();
+  const project = openModal.project;
   const close = () => setOpenModal({ state: false, project: null });
 
   return (
     <Modal open onClose={close} hideBackdrop>
       <Backdrop
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.25 }}
-        // Close when the dimmed area (not the window itself) is clicked
+        {...BACKDROP_MOTION}
+        // Close when the dimmed area (not the panel itself) is clicked
         onClick={(e) => e.target === e.currentTarget && close()}
       >
-        <Wrapper
-          initial={{ opacity: 0, scale: 0.95, y: 24 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.97, y: 12 }}
-          transition={spring}
+        <Panel
+          {...(reduceMotion ? {} : PANEL_MOTION)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-title"
         >
-          <CloseButton onClick={close} aria-label="Close">
+          <CloseButton type="button" onClick={close} aria-label="Close">
             <CloseRounded fontSize="small" />
           </CloseButton>
-          <Image src={project?.image} alt={project?.title} />
-          <Title>{project?.title}</Title>
-          <DateText>{project?.date}</DateText>
-          <Tags>
-            {project?.tags?.map((tag) => (
-              <Tag key={tag}>{tag}</Tag>
-            ))}
-          </Tags>
-          <Desc>{project?.description}</Desc>
-          {project?.member && (
-            <>
-              <Label>Members</Label>
-              <Members>
-                {project.member.map((member, index) => (
-                  <Member key={index}>
-                    <MemberImage src={member.img} alt={member.name} />
-                    <MemberName>{member.name}</MemberName>
-                    <a href={member.github} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>
-                      <GitHub />
-                    </a>
-                    <a href={member.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>
-                      <LinkedIn />
-                    </a>
-                  </Member>
+          <Body>
+            <Image src={project.image} alt={project.title} />
+            <Content>
+              <DateText>{project.date}</DateText>
+              <Title id="project-title">{project.title}</Title>
+              <Desc>{project.description}</Desc>
+              <Tags>
+                {project.tags?.map((tag) => (
+                  <Tag key={tag}>{tag}</Tag>
                 ))}
-              </Members>
-            </>
+              </Tags>
+            </Content>
+          </Body>
+          {(project.github || project.webapp) && (
+            <Actions>
+              {project.webapp && (
+                <Button
+                  href={project.webapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {isVideo(project.webapp) ? "Watch Demo" : "View Live App"}
+                  {isVideo(project.webapp) ? (
+                    <PlayArrowRounded />
+                  ) : (
+                    <ArrowOutwardRounded />
+                  )}
+                </Button>
+              )}
+              {project.github && (
+                <Button
+                  $outlined
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View Code
+                  <GitHub />
+                </Button>
+              )}
+            </Actions>
           )}
-          <ButtonGroup>
-            {project?.github && (
-              <Button $dull href={project.github} target="_blank" rel="noopener noreferrer">
-                View Code
-              </Button>
-            )}
-            {project?.webapp && (
-              <Button href={project.webapp} target="_blank" rel="noopener noreferrer">
-                View Live App
-              </Button>
-            )}
-          </ButtonGroup>
-        </Wrapper>
+        </Panel>
       </Backdrop>
     </Modal>
   );

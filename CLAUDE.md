@@ -31,7 +31,7 @@ This is a single-page portfolio site. Nothing in it is a route: [src/App.js](src
 
 **Navbar:** [src/components/Navbar.jsx](src/components/Navbar.jsx) collapses to a hamburger dropdown below `MOBILE_BREAKPOINT` (900px); its link list comes from the `LINKS` array, which must match section ids. Style props that shouldn't reach the DOM use styled-components transient `$` props (e.g. `$isOpen`, `$active`).
 
-**Project modal:** `App.js` holds the `openModal` state (`{ state, project }`) and passes it down through `Projects` → `ProjectCard`. Clicking a card opens [src/components/Dialog/ProjectDetails.jsx](src/components/Dialog/ProjectDetails.jsx), an MUI `Modal` animated with framer-motion.
+**Project modal:** `App.js` holds the `openModal` state (`{ state, project }`) and passes it down through `Projects` → `ProjectCard`. Clicking a card opens [src/components/Dialog/ProjectDetails.jsx](src/components/Dialog/ProjectDetails.jsx), an MUI `Modal` animated with framer-motion. It must stay a direct child of the `<AnimatePresence>` in `App.js`, or its closing animation will not play.
 
 **3D:** [src/components/canvas/Earth.jsx](src/components/canvas/Earth.jsx) (react-three-fiber/drei, loads `/planet/scene.gltf` from `public/planet/`) exists but is currently unused. `HeroBgAnimation` (an animated Hero background) also exists but is currently unused.
 
