@@ -27,6 +27,8 @@ This is a single-page portfolio site. Nothing in it is a route: [src/App.js](src
 
 **Timelines:** Experience and Education both render through [src/components/cards/TimelineItem.jsx](src/components/cards/TimelineItem.jsx); `ExperienceCard` and `EducationCard` only map data fields to its props.
 
+**Load more:** Experience and Projects first show only their newest entries (`INITIAL_COUNT` in each section file; Projects shows fewer on phones). The button and height animation are shared in [src/components/LoadMore.jsx](src/components/LoadMore.jsx).
+
 **Glass:** the navbar and the project filter bar share the liquid glass mixins in [src/utils/glass.js](src/utils/glass.js).
 
 **Navbar:** [src/components/Navbar.jsx](src/components/Navbar.jsx) collapses to a hamburger dropdown below `MOBILE_BREAKPOINT` (900px); its link list comes from the `LINKS` array, which must match section ids. Style props that shouldn't reach the DOM use styled-components transient `$` props (e.g. `$isOpen`, `$active`).

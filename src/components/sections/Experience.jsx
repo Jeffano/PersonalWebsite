@@ -1,8 +1,20 @@
-import React from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
+import { useReducedMotion } from "framer-motion";
 import { experiences } from "../../data/constants";
 import { Timeline } from "../cards/TimelineItem";
 import ExperienceCard from "../cards/ExperienceCard";
+import { LoadMore, SmoothHeight } from "../LoadMore";
+
+// The most recent experiences, shown before "Load more" is pressed
+const INITIAL_COUNT = 2;
+
+// Fades each newly loaded experience in, slightly after the one above it
+const revealProps = (index) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.35, ease: "easeOut", delay: 0.08 + index * 0.05 },
+});
 
 const Container = styled.div`
 margin-top: 100px;
@@ -51,6 +63,12 @@ const Desc = styled.div`
 `;
 
 const Experience = () => {
+  const [expanded, setExpanded] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const visibleExperiences = expanded
+    ? experiences
+    : experiences.slice(0, INITIAL_COUNT);
+
   return (
     <Container id="Experience">
       <Wrapper>
@@ -63,14 +81,25 @@ const Experience = () => {
           My work experience over the years
         </Desc>
 
-        <Timeline>
-          {experiences.map((experience, index) => (
-            <ExperienceCard
-              key={`experience-${index}`}
-              experience={experience}
-            />
-          ))}
-        </Timeline>
+        <SmoothHeight>
+          <Timeline>
+            {visibleExperiences.map((experience, index) => (
+              <ExperienceCard
+                key={experience.id}
+                experience={experience}
+                motionProps={
+                  index >= INITIAL_COUNT && !reduceMotion
+                    ? revealProps(index - INITIAL_COUNT)
+                    : undefined
+                }
+              />
+            ))}
+          </Timeline>
+          <LoadMore
+            show={visibleExperiences.length < experiences.length}
+            onClick={() => setExpanded(true)}
+          />
+        </SmoothHeight>
       </Wrapper>
     </Container>
   );

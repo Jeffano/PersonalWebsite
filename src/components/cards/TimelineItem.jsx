@@ -1,10 +1,12 @@
 import React from "react";
 import styled from "styled-components";
+import { motion } from "framer-motion";
 
 // Shared by the Experience and Education sections
 export const Timeline = styled.div`
   width: 100%;
   max-width: 1000px;
+  margin: 0 auto;
 `;
 
 const Card = styled.div`
@@ -34,7 +36,7 @@ const Dot = styled.div`
   }
 `;
 
-const Row = styled.div`
+const Row = styled(motion.div)`
   position: relative;
   display: grid;
   grid-template-columns: 150px 14px minmax(0, 1fr);
@@ -200,7 +202,17 @@ const Tag = styled.div`
   border: 1px solid ${({ theme }) => theme.primary + "33"};
 `;
 
-const TimelineItem = ({ img, title, subtitle, date, badge, desc, tags }) => {
+// motionProps go to the row itself, which must stay a direct child of Timeline for its line to draw
+const TimelineItem = ({
+  img,
+  title,
+  subtitle,
+  date,
+  badge,
+  desc,
+  tags,
+  motionProps,
+}) => {
   const [start, end] = (date ?? "").split(" - ");
   const dateRange = (
     <>
@@ -210,7 +222,7 @@ const TimelineItem = ({ img, title, subtitle, date, badge, desc, tags }) => {
   );
 
   return (
-    <Row>
+    <Row {...motionProps}>
       <SideDate>{dateRange}</SideDate>
       <Dot />
       <Card>

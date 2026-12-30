@@ -1,9 +1,16 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useMediaQuery } from "@mui/material";
 import { projects } from "../../data/constants";
 import { glass, glassSurface } from "../../utils/glass";
 import ProjectCard from "../cards/ProjectCard";
+import { LoadMore, SmoothHeight } from "../LoadMore";
+
+// Phones show the cards in one column, so they start with fewer of them
+const PHONE = "(max-width: 560px)";
+const INITIAL_COUNT = 8;
+const INITIAL_COUNT_PHONE = 3;
 
 const Container = styled.div`
   margin-top: 100px;
@@ -131,34 +138,6 @@ const ToggleLabel = styled.span`
   z-index: 2;
 `;
 
-// Eases the grid's height as rows are added or removed, so the sections below glide instead of jumping
-const HeightFrame = styled.div`
-  width: 100%;
-  transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-`;
-
-const SmoothHeight = ({ children }) => {
-  const contentRef = useRef(null);
-  const [height, setHeight] = useState();
-
-  useEffect(() => {
-    const observer = new ResizeObserver(([entry]) =>
-      setHeight(entry.contentRect.height)
-    );
-    observer.observe(contentRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <HeightFrame style={{ height }}>
-      <div ref={contentRef}>{children}</div>
-    </HeightFrame>
-  );
-};
-
 const CardContainer = styled.div`
   position: relative;
   width: 100%;
@@ -172,7 +151,7 @@ const CardContainer = styled.div`
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
-  @media (max-width: 560px) {
+  @media ${PHONE} {
     grid-template-columns: minmax(0, 360px);
     justify-content: center;
   }
@@ -219,12 +198,26 @@ const FILTERS = [
 
 const Projects = ({ openModal, setOpenModal }) => {
   const [toggle, setToggle] = useState("all");
+  const [expanded, setExpanded] = useState(false);
   const reduceMotion = useReducedMotion();
+  const isPhone = useMediaQuery(PHONE, { noSsr: true });
+  const initialCount = isPhone ? INITIAL_COUNT_PHONE : INITIAL_COUNT;
 
-  const visibleProjects =
+  const matchingProjects =
     toggle === "all"
       ? projects
       : projects.filter((item) => item.category === toggle);
+  const visibleProjects = expanded
+    ? matchingProjects
+    : matchingProjects.slice(0, initialCount);
+  const hasMore = visibleProjects.length < matchingProjects.length;
+
+  // Every filter starts collapsed again
+  const selectFilter = (value) => {
+    if (value === toggle) return;
+    setToggle(value);
+    setExpanded(false);
+  };
 
   return (
     <Container id="Projects">
@@ -239,7 +232,7 @@ const Projects = ({ openModal, setOpenModal }) => {
               $active={toggle === filter.value}
               aria-pressed={toggle === filter.value}
               type="button"
-              onClick={() => setToggle(filter.value)}
+              onClick={() => selectFilter(filter.value)}
             >
               {toggle === filter.value && (
                 <ActivePill
@@ -265,7 +258,7 @@ const Projects = ({ openModal, setOpenModal }) => {
                 <CardSlot
                   key={project.id}
                   layout={reduceMotion ? false : "position"}
-                  custom={index}
+                  custom={index % initialCount}
                   variants={reduceMotion ? undefined : CARD_VARIANTS}
                   initial="hidden"
                   animate="shown"
@@ -283,6 +276,7 @@ const Projects = ({ openModal, setOpenModal }) => {
               ))}
             </AnimatePresence>
           </CardContainer>
+          <LoadMore show={hasMore} onClick={() => setExpanded(true)} />
         </SmoothHeight>
       </Wrapper>
     </Container>
