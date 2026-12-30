@@ -2,14 +2,14 @@ import React from "react";
 import styled from "styled-components";
 import { education } from "../../data/constants";
 import EducationCard from "../cards/EducationCard";
-import { VerticalTimeline } from "react-vertical-timeline-component";
-import "react-vertical-timeline-component/style.min.css";
+import { Timeline } from "../cards/TimelineItem";
 
 const Container = styled.div`
 margin-top: 100px;
 display: flex;
 flex-direction: column;
-justify-content-center;
+justify-content: center;
+padding: 0 16px;
 position: relative;
 z-index: 1;
 align-items: center;
@@ -63,11 +63,11 @@ const Education = () => {
           My Educational Journey
         </Desc>
 
-        <VerticalTimeline lineColor="#304B8E">
+        <Timeline>
           {education.map((education, index) => (
             <EducationCard key={`education-${index}`} education={education} />
           ))}
-        </VerticalTimeline>
+        </Timeline>
       </Wrapper>
     </Container>
   );

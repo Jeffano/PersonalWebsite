@@ -21,7 +21,7 @@ const Wrapper = styled.div`
   flex-direction: column;
   width: 100%;
   max-width: 1350px;
-  padding: 0px 0px 64px 0px;
+  padding: 60px 16px 64px;
   gap: 12px;
   @media (max-width: 960px) {
     flex-direction: column;

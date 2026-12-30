@@ -1,8 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import { experiences } from "../../data/constants";
-import { VerticalTimeline } from "react-vertical-timeline-component";
-import "react-vertical-timeline-component/style.min.css";
+import { Timeline } from "../cards/TimelineItem";
 import ExperienceCard from "../cards/ExperienceCard";
 
 const Container = styled.div`
@@ -64,14 +63,14 @@ const Experience = () => {
           My work experience over the years
         </Desc>
 
-        <VerticalTimeline lineColor="#304B8E">
+        <Timeline>
           {experiences.map((experience, index) => (
             <ExperienceCard
               key={`experience-${index}`}
               experience={experience}
             />
           ))}
-        </VerticalTimeline>
+        </Timeline>
       </Wrapper>
     </Container>
   );
