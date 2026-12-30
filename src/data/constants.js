@@ -69,7 +69,7 @@ export const Bio = {
 const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
 const ICONIFY = "https://api.iconify.design";
 const SIMPLE = "https://cdn.simpleicons.org";
-const ACCENT = "%234F5FD1";
+const ACCENT = "%23304B8E";
 
 export const skills = [
   {
@@ -78,7 +78,7 @@ export const skills = [
       { name: "Anthropic Claude", image: `${ICONIFY}/logos/claude-icon.svg` },
       { name: "RAG", image: `${ICONIFY}/mdi/file-search-outline.svg?color=${ACCENT}` },
       { name: "Vector Search", image: `${ICONIFY}/mdi/vector-polyline.svg?color=${ACCENT}` },
-      { name: "Model Context Protocol (MCP)", image: `${SIMPLE}/modelcontextprotocol/white` },
+      { name: "Model Context Protocol (MCP)", image: `${SIMPLE}/modelcontextprotocol/304B8E` },
       { name: "LLM Evaluation", image: `${ICONIFY}/mdi/clipboard-check-outline.svg?color=${ACCENT}` },
       { name: "Amazon Bedrock", image: `${ICONIFY}/logos/aws-bedrock.svg` },
       { name: "Hugging Face", image: `${DEVICON}/huggingface/huggingface-original.svg` },
@@ -140,7 +140,7 @@ export const skills = [
       { name: "Google Cloud Run", image: `${ICONIFY}/logos/google-cloud-run.svg` },
       { name: "Docker", image: `${DEVICON}/docker/docker-original-wordmark.svg` },
       { name: "GitHub Actions", image: `${DEVICON}/githubactions/githubactions-original.svg` },
-      { name: "Vercel", image: `${SIMPLE}/vercel/white` },
+      { name: "Vercel", image: `${SIMPLE}/vercel/304B8E` },
       { name: "Nginx", image: `${DEVICON}/nginx/nginx-original.svg` },
       { name: "AWS Lambda", image: `${ICONIFY}/logos/aws-lambda.svg` },
       { name: "AWS DynamoDB", image: `${ICONIFY}/logos/aws-dynamodb.svg` },
@@ -152,7 +152,7 @@ export const skills = [
     title: "Tools",
     skills: [
       { name: "Git", image: `${DEVICON}/git/git-original.svg` },
-      { name: "GitHub", image: `${SIMPLE}/github/white` },
+      { name: "GitHub", image: `${SIMPLE}/github/304B8E` },
       { name: "pytest", image: `${DEVICON}/pytest/pytest-original.svg` },
       { name: "VS Code", image: `${DEVICON}/vscode/vscode-original.svg` },
       { name: "Postman", image: `${DEVICON}/postman/postman-original.svg` },

@@ -21,7 +21,7 @@ const Wrapper = styled.div`
   flex-direction: column;
   width: 100%;
   max-width: 1350px;
-  padding: 0px 0px 80px 0px;
+  padding: 0px 0px 64px 0px;
   gap: 12px;
   @media (max-width: 960px) {
     flex-direction: column;
@@ -56,13 +56,13 @@ const ContactInfo = styled.div`
   max-width: 600px;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(255, 255, 255, 0.125);
+  border: 1px solid ${({ theme }) => theme.primary + "1A"};
   padding: 32px;
   border-radius: 12px;
-  box-shadow: rgba(23, 92, 230, 0.1) 0px 4px 24px;
+  box-shadow: rgba(48, 75, 142, 0.1) 0px 4px 24px;
   margin-top: 28px;
   gap: 20px;
-  background: ${({ theme }) => theme.background_secondary};
+  background: ${({ theme }) => theme.primary};
   @media (max-width: 768px) {
     padding: 24px;
   }
@@ -73,17 +73,17 @@ const Link = styled.a`
   align-items: center;
   gap: 14px;
   font-size: 18px;
-  color: ${({ theme }) => theme.text_secondary};
+  color: ${({ theme }) => theme.bg};
   text-decoration: none;
   transition: color 0.2s ease;
   svg {
     width: 24px;
     height: 24px;
     flex-shrink: 0;
-    color: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.bg};
   }
   &:hover {
-    color: ${({ theme }) => theme.primary};
+    color: #83D7EA;
   }
   @media (max-width: 768px) {
     font-size: 16px;

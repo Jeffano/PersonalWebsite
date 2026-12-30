@@ -63,7 +63,7 @@ const Education = () => {
           My Educational Journey
         </Desc>
 
-        <VerticalTimeline>
+        <VerticalTimeline lineColor="#304B8E">
           {education.map((education, index) => (
             <EducationCard key={`education-${index}`} education={education} />
           ))}

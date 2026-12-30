@@ -16,7 +16,7 @@ html {
 body {
   margin: 0px !important;
   padding: 0;
-  background-color: #FAFAF9; /* matches lightTheme.bg */
+  background-color: #F0EFE0; /* matches lightTheme.bg */
 }
 
 /* Scrollbar, matched to the light theme */
@@ -25,14 +25,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAFAF9;
+  background: #F0EFE0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D0D2D6;
+  background: #83D7EA;
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #A9ADB4;
+  background: #4688BD;
 }

@@ -143,8 +143,8 @@ const ResumeButton = styled.a`
   cursor: pointer;
   background: linear-gradient(
     225deg,
-    hsla(271, 100%, 50%, 1) 0%,
-    hsla(294, 100%, 50%, 1) 100%
+    #4688BD 0%,
+    #304B8E 100%
   );
   box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2);
   transition: all 0.4s ease-in-out;

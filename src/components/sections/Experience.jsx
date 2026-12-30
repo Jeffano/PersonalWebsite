@@ -64,7 +64,7 @@ const Experience = () => {
           My work experience over the years
         </Desc>
 
-        <VerticalTimeline>
+        <VerticalTimeline lineColor="#304B8E">
           {experiences.map((experience, index) => (
             <ExperienceCard
               key={`experience-${index}`}

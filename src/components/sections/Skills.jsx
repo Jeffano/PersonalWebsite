@@ -63,29 +63,23 @@ const Skill = styled.div`
   width: 100%;
   max-width: 500px;
 
-  border: 1px solid rgba(255, 255, 255, 0.125);
-  box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
+  background: ${({ theme }) => theme.card};
+  border: 1px solid ${({ theme }) => theme.primary + "1A"};
+  box-shadow: rgba(48, 75, 142, 0.1) 0px 4px 24px;
   border-radius: 16px;
-  padding: 18px 36px;
-
-  @media (max-width: 768px) {
-    padding: 16px 20px;
-  }
-
-  @media (max-width: 500px) {
-    padding: 14px 14px;
-  }
+  overflow: hidden;
 `;
 
 const SkillTitle = styled.div`
   font-size: 28px;
   font-weight: 600;
-  margin-bottom: 20px;
+  padding: 14px 20px;
   text-align: center;
-  color: ${({ theme }) => theme.text_secondary};
+  background: ${({ theme }) => theme.primary};
+  color: ${({ theme }) => theme.bg};
   @media (max-width: 500px) {
-    font-size: 22px;
-    margin-bottom: 14px;
+    font-size: 20px;
+    padding: 12px 14px;
   }
 `;
 
@@ -94,13 +88,22 @@ const SkillList = styled.div`
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 20px;
+  padding: 24px 36px 28px;
+
+  @media (max-width: 768px) {
+    padding: 20px;
+  }
+
+  @media (max-width: 500px) {
+    padding: 16px 14px;
+  }
 `;
 const SkillItem = styled.div`
   font-size: 16px;
   font-weight: 400;
-  color: ${({ theme }) => theme.text_primary + 80};
-  border: 1px solid ${({ theme }) => theme.text_primary + 80};
+  color: ${({ theme }) => theme.text_secondary};
+  background: ${({ theme }) => theme.white};
+  border: 1px solid ${({ theme }) => theme.primary + "40"};
   border-radius: 12px;
   padding: 12px 16px;
   display: flex;

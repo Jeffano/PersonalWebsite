@@ -6,7 +6,8 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 
 const FooterContainer = styled.div`
   width: 100%;
-  padding: 2rem 0;
+  padding: 1.5rem 0;
+  background: ${({ theme }) => theme.primary};
   display: flex;
   justify-content: center;
   position: relative;
@@ -21,13 +22,13 @@ const FooterWrapper = styled.div`
   gap: 14px;
   align-items: center;
   padding: 1rem;
-  color: ${({ theme }) => theme.text_primary};
+  color: ${({ theme }) => theme.bg};
 `;
 
 const Logo = styled.div`
   font-weight: 600;
   font-size: 20px;
-  color: ${({ theme }) => theme.primary};
+  color: ${({ theme }) => theme.bg};
 `;
 
 const Nav = styled.nav`
@@ -48,12 +49,12 @@ const Nav = styled.nav`
 `;
 
 const NavLink = styled.a`
-  color: ${({ theme }) => theme.text_primary};
+  color: ${({ theme }) => theme.bg};
   text-decoration: none;
   font-size: 1.2rem;
   transition: color 0.2s ease-in-out;
   &:hover {
-    color: ${({ theme }) => theme.primary};
+    color: #83D7EA;
   }
   @media (max-width: 768px) {
     font-size: 1rem;
@@ -68,17 +69,17 @@ const SocialMediaIcon = styled.a`
   display: inline-block;
   margin: 0 1rem;
   font-size: 1.5rem;
-  color: ${({ theme }) => theme.text_primary};
+  color: ${({ theme }) => theme.bg};
   transition: color 0.2s ease-in-out;
   &:hover {
-    color: ${({ theme }) => theme.primary};
+    color: #83D7EA;
   }
 `;
 
 const Copyright = styled.p`
-  margin-top: 1.5rem;
+  margin-top: 0.5rem;
   font-size: 0.9rem;
-  color: ${({ theme }) => theme.soft2};
+  color: ${({ theme }) => theme.bg};
   text-align: center;
 `;
 

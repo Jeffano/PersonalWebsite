@@ -7,9 +7,17 @@ const Top = styled.div`
   display: flex;
   max-width: 100%;
   gap: 12px;
+  padding: 16px 24px;
+  background: ${({ theme }) => theme.primary};
+  border-radius: 10px 10px 0 0;
+
+  @media only screen and (max-width: 768px) {
+    padding: 12px 16px;
+  }
 `;
 const Image = styled.img`
   height: 50px;
+  background: ${({ theme }) => theme.white}; /* keeps transparent logos readable on navy */
   border-radius: 10px;
   margin-top: 4px;
 
@@ -26,7 +34,7 @@ const Body = styled.div`
 const Role = styled.div`
   font-size: 18px;
   font-weight: 600px;
-  color: ${({ theme }) => theme.text_primary};
+  color: ${({ theme }) => theme.bg};
 
   @media only screen and (max-width: 768px) {
     font-size: 14px;
@@ -35,7 +43,7 @@ const Role = styled.div`
 const Company = styled.div`
   font-size: 14px;
   font-weight: 500px;
-  color: ${({ theme }) => theme.text_secondary};
+  color: ${({ theme }) => theme.bg};
 
   @media only screen and (max-width: 768px) {
     font-size: 12px;
@@ -44,7 +52,7 @@ const Company = styled.div`
 const Date = styled.div`
   font-size: 12px;
   font-weight: 400px;
-  color: ${({ theme }) => theme.text_secondary};
+  color: ${({ theme }) => theme.bg + "CC"};
 
   @media only screen and (max-width: 768px) {
     font-size: 10px;
@@ -61,11 +69,13 @@ const Grade = styled.div`
 
 const Description = styled.div`
   width: 100%;
+  padding: 0 24px 14px;
   font-size: 15px;
   font-weight: 400;
-  color: ${({ theme }) => theme.text_primary + 99};
+  color: ${({ theme }) => theme.text_secondary};
   margin-bottom: 10px;
   @media only screen and (max-width: 768px) {
+    padding: 0 16px 8px;
     font-size: 12px;
   }
 `;
@@ -83,7 +93,7 @@ const Skills = styled.div`
 const Skill = styled.div`
   font-size: 15px;
   font-weight: 400;
-  color: ${({ theme }) => theme.text_primary + 99};
+  color: ${({ theme }) => theme.text_secondary};
   @media only screen and (max-width: 768px) {
     font-size: 12px;
   }
@@ -97,7 +107,19 @@ const ItemWrapper = styled.div`
 
 const CustomVerticalTimelineElement = styled(VerticalTimelineElement)`
   .vertical-timeline-element-date {
-    color: #000000; /* Date text color */
+    color: #304B8E; /* Date text color */
+  }
+
+  /* Below 1170px the timeline moves the date inside the card, which has no padding of its own */
+  @media only screen and (max-width: 1169px) {
+    && .vertical-timeline-element-date {
+      padding: 0 24px 16px;
+    }
+  }
+  @media only screen and (max-width: 768px) {
+    && .vertical-timeline-element-date {
+      padding: 0 16px 12px;
+    }
   }
 `;
 
@@ -117,16 +139,15 @@ const ExperienceCard = ({ experience }) => {
         display: "flex",
         flexDirection: "column",
         gap: "12px",
-        background: "#1d1836",
-        color: "#fff",
-        boxShadow: "rgba(23, 92, 230, 0.15) 0px 4px 24px",
+        padding: 0,
+        background: "#FBFAF3", // matches lightTheme.card
+        boxShadow: "rgba(48, 75, 142, 0.1) 0px 4px 24px",
         // backdropFilter: "blur(3px) saturate(106%)",
-        backgroundColor: "#E1E6F3",
-        border: "1px solid rgba(255, 255, 255, 0.125)",
-        borderRadius: "6px",
+        borderRadius: "10px",
       }}
+      iconStyle={{ background: "#FFFFFF", boxShadow: "0 0 0 4px #304B8E" }}
       contentArrowStyle={{
-        borderRight: "7px solid #305cde",
+        borderRight: "7px solid #304B8E",
       }}
       date={experience.date}
       
