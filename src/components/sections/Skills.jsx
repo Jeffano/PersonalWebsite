@@ -50,19 +50,21 @@ const Desc = styled.div`
 
 const SkillsContainer = styled.div`
   width: 100%;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 20px;
-  gap: 50px;
-  justify-content: center;
-  @media (max-width: 768px) {
-    gap: 24px;
+  gap: 24px;
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 `;
 const Skill = styled.div`
   width: 100%;
-  max-width: 500px;
-
+  height: 100%;
   background: ${({ theme }) => theme.card};
   border: 1px solid ${({ theme }) => theme.primary + "1A"};
   box-shadow: rgba(48, 75, 142, 0.1) 0px 4px 24px;
@@ -71,59 +73,38 @@ const Skill = styled.div`
 `;
 
 const SkillTitle = styled.div`
-  font-size: 28px;
+  font-size: 18px;
   font-weight: 600;
-  padding: 14px 20px;
+  padding: 10px 16px;
   text-align: center;
   background: ${({ theme }) => theme.primary};
   color: ${({ theme }) => theme.bg};
-  @media (max-width: 500px) {
-    font-size: 20px;
-    padding: 12px 14px;
-  }
 `;
 
 const SkillList = styled.div`
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
-  padding: 24px 36px 28px;
-
-  @media (max-width: 768px) {
-    padding: 20px;
-  }
-
-  @media (max-width: 500px) {
-    padding: 16px 14px;
-  }
+  gap: 8px;
+  padding: 18px 16px 20px;
 `;
 const SkillItem = styled.div`
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 400;
   color: ${({ theme }) => theme.text_secondary};
   background: ${({ theme }) => theme.white};
   border: 1px solid ${({ theme }) => theme.primary + "40"};
-  border-radius: 12px;
-  padding: 12px 16px;
+  border-radius: 10px;
+  padding: 6px 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-
-  @media (max-width: 768px) {
-    font-size: 14px;
-    padding: 8px 12px;
-  }
-  @media (max-width: 500px) {
-    font-size: 14px;
-    padding: 6px 12px;
-  }
+  gap: 6px;
 `;
 
 const SkillImage = styled.img`
-  width: 24px;
-  height: 24px;
+  width: 18px;
+  height: 18px;
 `;
 
 const Skills = () => {
@@ -141,7 +122,7 @@ const Skills = () => {
 
         <SkillsContainer>
           {skills.map((skill, index) => (
-            <Tilt key={`skill-${index}`} style={{ width: "100%", maxWidth: 500 }}>
+            <Tilt key={`skill-${index}`} style={{ width: "100%", height: "100%" }}>
               <Skill>
                 <SkillTitle>{skill.title}</SkillTitle>
                 <SkillList>

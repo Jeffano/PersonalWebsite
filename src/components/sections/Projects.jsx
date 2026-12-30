@@ -21,7 +21,7 @@ const Wrapper = styled.div`
   align-items: center;
   flex-direction: column;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1280px;
   gap: 12px;
   @media (max-width: 960px) {
     flex-direction: column;
@@ -61,8 +61,8 @@ const ToggleButtonGroup = styled.div`
   overflow: hidden;
   font-weight: 500;
   margin: 22px 0;
-  /* On phones, show the filters as separate wrapping chips instead of one segmented bar */
-  @media (max-width: 768px) {
+  /* On phones and tablets, show the filters as separate wrapping chips instead of one segmented bar */
+  @media (max-width: 960px) {
     border: none;
     gap: 8px;
     font-size: 13px;
@@ -89,7 +89,7 @@ const ToggleButton = styled.button`
       color: ${theme.bg};
     }
   `}
-  @media (max-width: 768px) {
+  @media (max-width: 960px) {
     padding: 8px 14px;
     border-radius: 999px;
     border: 1.5px solid ${({ theme }) => theme.primary + 60};
@@ -100,17 +100,27 @@ const ToggleButton = styled.button`
 const Divider = styled.div`
   width: 1.5px;
   background: ${({ theme }) => theme.primary};
-  @media (max-width: 768px) {
+  @media (max-width: 960px) {
     display: none;
   }
 `;
 
 const CardContainer = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: stretch; /* cards in a row share the tallest one's height */
-  gap: 28px;
-  flex-wrap: wrap;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 820px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 560px) {
+    grid-template-columns: minmax(0, 360px);
+    justify-content: center;
+  }
 `;
 
 // Each "value" must match the "category" field in constants.js
