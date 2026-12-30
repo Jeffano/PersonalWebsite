@@ -4,23 +4,18 @@ import styled from "styled-components";
 const Card = styled.div`
   width: 100%;
   max-width: 330px;
-  height: 490px;
   cursor: pointer;
   overflow: hidden;
-  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 8px 32px rgba(17, 24, 39, 0.06);
+  background: ${({ theme }) => theme.card};
+  border: 1px solid ${({ theme }) => theme.primary + "1A"};
+  box-shadow: 0 4px 24px rgba(48, 75, 142, 0.1);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   &:hover {
     transform: translateY(-6px);
-    box-shadow: 0 16px 40px rgba(17, 24, 39, 0.1);
+    box-shadow: 0 16px 40px rgba(48, 75, 142, 0.2);
     border-color: ${({ theme }) => theme.primary + "40"};
   }
 `;
@@ -28,11 +23,17 @@ const Card = styled.div`
 const Image = styled.img`
   width: 100%;
   height: 180px;
+  flex-shrink: 0;
   object-fit: cover;
   object-position: top;
   background-color: ${({ theme }) => theme.white};
-  border-radius: 12px;
-  border: 1px solid rgba(17, 24, 39, 0.06);
+`;
+
+const Header = styled.div`
+  width: 100%;
+  flex-shrink: 0;
+  padding: 12px 20px;
+  background: ${({ theme }) => theme.primary};
 `;
 
 const Tags = styled.div`
@@ -41,7 +42,6 @@ const Tags = styled.div`
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 4px;
 `;
 
 const Tag = styled.div`
@@ -57,14 +57,15 @@ const Details = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0px;
-  padding: 0px 2px;
+  gap: 14px;
+  padding: 16px 20px 20px;
 `;
 
 const Title = styled.div`
   font-size: 20px;
   font-weight: 600;
-  color: ${({ theme }) => theme.text_primary};
+  line-height: 1.35;
+  color: ${({ theme }) => theme.bg};
   display: -webkit-box;
   max-width: 100%;
   -webkit-line-clamp: 2;
@@ -75,19 +76,19 @@ const Title = styled.div`
 
 const DateText = styled.div`
   font-size: 12px;
-  margin-left: 2px;
   font-weight: 400;
-  color: ${({ theme }) => theme.text_secondary + "80"};
+  color: ${({ theme }) => theme.bg + "CC"};
   @media only screen and (max-width: 768px) {
     font-size: 10px;
   }
 `;
 
 const Description = styled.div`
+  font-size: 15px;
+  line-height: 1.5;
   font-weight: 400;
   color: ${({ theme }) => theme.text_secondary};
   overflow: hidden;
-  margin-top: 8px;
   display: -webkit-box;
   max-width: 100%;
   -webkit-line-clamp: 3;
@@ -115,14 +116,16 @@ const ProjectCard = ({ project, setOpenModal }) => {
   return (
     <Card onClick={() => setOpenModal({ state: true, project: project })}>
       <Image src={project.image} alt={project.title} />
-      <Tags>
-        {project.tags?.map((tag) => (
-          <Tag key={tag}>{tag}</Tag>
-        ))}
-      </Tags>
-      <Details>
+      <Header>
         <Title>{project.title}</Title>
         <DateText>{project.date}</DateText>
+      </Header>
+      <Details>
+        <Tags>
+          {project.tags?.map((tag) => (
+            <Tag key={tag}>{tag}</Tag>
+          ))}
+        </Tags>
         <Description>{project.description}</Description>
       </Details>
       <Members>

@@ -58,6 +58,7 @@ const ToggleButtonGroup = styled.div`
   color: ${({ theme }) => theme.primary};
   font-size: 16px;
   border-radius: 12px;
+  overflow: hidden;
   font-weight: 500;
   margin: 22px 0;
   /* On phones, show the filters as separate wrapping chips instead of one segmented bar */
@@ -72,7 +73,6 @@ const ToggleButtonGroup = styled.div`
 const ToggleButton = styled.button`
   padding: 8px 18px;
   border: none;
-  border-radius: 6px;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -84,19 +84,16 @@ const ToggleButton = styled.button`
   ${({ $active, theme }) =>
     $active &&
     `
-    background: ${theme.primary + 20};
+    &, &:hover {
+      background: ${theme.primary};
+      color: ${theme.bg};
+    }
   `}
   @media (max-width: 768px) {
     padding: 8px 14px;
     border-radius: 999px;
     border: 1.5px solid ${({ theme }) => theme.primary + 60};
-    ${({ $active, theme }) =>
-      $active &&
-      `
-      background: ${theme.primary};
-      border-color: ${theme.primary};
-      color: ${theme.white};
-    `}
+    ${({ $active, theme }) => $active && `border-color: ${theme.primary};`}
   }
 `;
 
@@ -111,7 +108,7 @@ const Divider = styled.div`
 const CardContainer = styled.div`
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: stretch; /* cards in a row share the tallest one's height */
   gap: 28px;
   flex-wrap: wrap;
 `;
