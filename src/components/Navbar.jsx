@@ -144,6 +144,7 @@ const MenuButton = styled.button`
   }
 `;
 
+// A compact glass card under the menu button, with the links split by hairlines.
 const MobileMenu = styled.div`
   ${glass}
   display: none;
@@ -152,46 +153,47 @@ const MobileMenu = styled.div`
   }
   position: absolute;
   top: calc(100% + 8px);
-  left: 0;
   right: 0;
+  width: min(100%, 280px);
   flex-direction: column;
-  padding: 10px;
-  border-radius: 28px;
-  transform-origin: top;
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  padding: 8px 20px 20px;
+  border-radius: 24px;
+  transform-origin: top right;
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0.2s;
   opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
   transform: ${({ $isOpen }) =>
-    $isOpen ? "translateY(0)" : "translateY(-8px)"};
+    $isOpen ? "none" : "translateY(-8px) scale(0.96)"};
   visibility: ${({ $isOpen }) => ($isOpen ? "visible" : "hidden")};
 `;
 
 const MobileLink = styled.a`
-  padding: 12px 14px;
-  border-radius: 18px;
-  font-size: 16px;
+  padding: 13px 2px;
+  font-size: 15px;
   font-weight: 500;
   text-decoration: none;
   color: ${({ theme }) => theme.text_primary};
+  border-bottom: 1px solid ${({ theme }) => theme.primary + "1A"};
+  transition: color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
   &:active {
-    background: ${({ theme }) => theme.primary + "14"};
     color: ${({ theme }) => theme.primary};
+  }
+  @media (hover: hover) {
+    &:hover {
+      color: ${({ theme }) => theme.primary};
+    }
   }
 `;
 
-const MobileGithubButton = styled.a`
-  margin-top: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 48px;
-  border-radius: 999px;
-  font-size: 16px;
-  font-weight: 500;
-  text-decoration: none;
-  background: ${({ theme }) => theme.primary};
-  color: ${({ theme }) => theme.bg};
+// Same outlined pill as the desktop header, shown at the bottom of the menu.
+const MobileGithubButton = styled(GithubButton)`
+  ${mobile} {
+    display: flex;
+    justify-content: center;
+    height: 44px;
+    margin-top: 20px;
+  }
 `;
 
 const Navbar = () => {
@@ -259,7 +261,7 @@ const Navbar = () => {
         <MobileMenu
           id="mobile-menu"
           $isOpen={isOpen}
-          $tint="CC"
+          $tint="E6"
           aria-hidden={!isOpen}
         >
           {LINKS.map((link) => (
@@ -280,7 +282,7 @@ const Navbar = () => {
             tabIndex={isOpen ? 0 : -1}
           >
             <GitHub fontSize="small" />
-            GitHub Profile
+            GitHub
           </MobileGithubButton>
         </MobileMenu>
       </Bar>
