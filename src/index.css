@@ -19,20 +19,30 @@ body {
   background-color: #F0EFE0; /* matches lightTheme.bg */
 }
 
-/* Scrollbar, matched to the light theme */
+/* Scrollbar: slim navy pill floating on the page background */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 12px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F0EFE0;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #83D7EA;
-  border-radius: 6px;
+  min-height: 48px;
+  background: rgba(48, 75, 142, 0.45) content-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #4688BD;
+  background-color: #304B8E;
+}
+
+/* Firefox has no ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #304B8E73 transparent;
+  }
 }

@@ -3,104 +3,117 @@ import styled from "styled-components";
 import { Bio } from "../../data/constants";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 
+const LINKS = ["About", "Skills", "Experience", "Projects", "Education"];
 
-const FooterContainer = styled.div`
-  width: 100%;
-  padding: 1.5rem 0;
-  background: ${({ theme }) => theme.primary};
-  display: flex;
-  justify-content: center;
+// Floating navy panel, inset from the page edges like the navbar
+const FooterContainer = styled.footer`
   position: relative;
   z-index: 1;
+  margin: 0 16px 16px;
+  padding: 28px 32px;
+  border-radius: 24px;
+  color: ${({ theme }) => theme.bg};
+  background: ${({ theme }) => theme.primary};
+  @media (max-width: 768px) {
+    margin: 0 12px 12px;
+    padding: 28px 20px;
+  }
 `;
 
 const FooterWrapper = styled.div`
   width: 100%;
-  max-width: 1200px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 1rem;
-  color: ${({ theme }) => theme.bg};
-`;
-
-const Logo = styled.div`
-  font-weight: 600;
-  font-size: 20px;
-  color: ${({ theme }) => theme.bg};
-`;
-
-const Nav = styled.nav`
-  width: 100%;
-  max-width: 800px;
-  margin-top: 0.5rem;
-  display: flex;
-  flex-direction: row;
-  gap: 2rem;
-  justify-content: center;
-  @media (max-width: 768px) {
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: center;
-    text-align: center;
-    font-size: 12px;
-  }
-`;
-
-const NavLink = styled.a`
-  color: ${({ theme }) => theme.bg};
-  text-decoration: none;
-  font-size: 1.2rem;
-  transition: color 0.2s ease-in-out;
-  &:hover {
-    color: #83D7EA;
-  }
-  @media (max-width: 768px) {
-    font-size: 1rem;
-  }
-`;
-
-const SocialMediaIcons = styled.div`
-  display: flex;
-  margin-top: 1rem;
-`;
-const SocialMediaIcon = styled.a`
-  display: inline-block;
-  margin: 0 1rem;
-  font-size: 1.5rem;
-  color: ${({ theme }) => theme.bg};
-  transition: color 0.2s ease-in-out;
-  &:hover {
-    color: #83D7EA;
+  gap: 24px;
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 18px;
   }
 `;
 
 const Copyright = styled.p`
-  margin-top: 0.5rem;
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.bg};
-  text-align: center;
+  font-size: 13px;
+  color: ${({ theme }) => theme.bg + "CC"};
+  @media (max-width: 900px) {
+    order: 3;
+  }
+`;
+
+const Nav = styled.nav`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  font-size: 14px;
+  @media (max-width: 480px) {
+    gap: 8px 14px;
+    font-size: 13px;
+  }
+`;
+
+const NavLink = styled.a`
+  font-weight: 500;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.2s ease;
+  @media (hover: hover) {
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+`;
+
+const SocialLink = styled.a`
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid ${({ theme }) => theme.bg + "40"};
+  border-radius: 50%;
+  color: inherit;
+  transition: background 0.2s ease, color 0.2s ease;
+  svg {
+    font-size: 20px;
+  }
+  @media (hover: hover) {
+    &:hover {
+      background: ${({ theme }) => theme.bg};
+      color: ${({ theme }) => theme.primary};
+    }
+  }
+  @media (max-width: 900px) {
+    justify-self: center;
+  }
 `;
 
 const Footer = () => {
   return (
     <FooterContainer>
       <FooterWrapper>
-        <Logo>Jeffano John</Logo>
-        <Nav>
-          <NavLink href="#About">About</NavLink>
-          <NavLink href="#Skills">Skills</NavLink>
-          <NavLink href="#Experience">Experience</NavLink>
-          <NavLink href="#Projects">Projects</NavLink>
-          <NavLink href="#Education">Education</NavLink>
+        <Copyright>
+          &copy; {new Date().getFullYear()} {Bio.name}
+        </Copyright>
+        <Nav aria-label="Footer">
+          {LINKS.map((link) => (
+            <NavLink key={link} href={`#${link}`}>
+              {link}
+            </NavLink>
+          ))}
         </Nav>
-        <SocialMediaIcons>
-          <SocialMediaIcon href={Bio.linkedin} target="display">
-            <LinkedInIcon />
-          </SocialMediaIcon>
-        </SocialMediaIcons>
-        <Copyright>&copy; 2024 Jeffano John. All rights reserved.</Copyright>
+        <SocialLink
+          href={Bio.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+        >
+          <LinkedInIcon />
+        </SocialLink>
       </FooterWrapper>
     </FooterContainer>
   );

@@ -1,7 +1,6 @@
 import React from "react";
 import styled from "styled-components";
 import { skills } from "../../data/constants";
-import { Tilt } from "react-tilt";
 
 const Container = styled.div`
 display: flex;
@@ -63,48 +62,51 @@ const SkillsContainer = styled.div`
   }
 `;
 const Skill = styled.div`
-  width: 100%;
-  height: 100%;
+  padding: 24px;
   background: ${({ theme }) => theme.card};
   border: 1px solid ${({ theme }) => theme.primary + "1A"};
-  box-shadow: rgba(48, 75, 142, 0.1) 0px 4px 24px;
-  border-radius: 16px;
-  overflow: hidden;
+  border-radius: 20px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-3px);
+      border-color: ${({ theme }) => theme.primary + "4D"};
+    }
+  }
+  @media (max-width: 640px) {
+    padding: 20px;
+  }
 `;
 
 const SkillTitle = styled.div`
   font-size: 18px;
   font-weight: 600;
-  padding: 10px 16px;
-  text-align: center;
-  background: ${({ theme }) => theme.primary};
-  color: ${({ theme }) => theme.bg};
+  line-height: 1.35;
+  margin-bottom: 16px;
+  color: ${({ theme }) => theme.primary};
 `;
 
 const SkillList = styled.div`
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 18px 16px 20px;
 `;
 const SkillItem = styled.div`
-  font-size: 13px;
-  font-weight: 400;
-  color: ${({ theme }) => theme.text_secondary};
-  background: ${({ theme }) => theme.white};
-  border: 1px solid ${({ theme }) => theme.primary + "40"};
-  border-radius: 10px;
-  padding: 6px 10px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
+  gap: 7px;
+  padding: 5px 12px 5px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: ${({ theme }) => theme.text_secondary};
+  border: 1px solid ${({ theme }) => theme.primary + "26"};
+  border-radius: 999px;
 `;
 
 const SkillImage = styled.img`
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
 `;
 
 const Skills = () => {
@@ -117,24 +119,22 @@ const Skills = () => {
             marginBottom: "40px",
           }}
         >
-          Skills I've developed as a software developer
+          Skills I've developed as a software engineer
         </Desc>
 
         <SkillsContainer>
           {skills.map((skill, index) => (
-            <Tilt key={`skill-${index}`} style={{ width: "100%", height: "100%" }}>
-              <Skill>
-                <SkillTitle>{skill.title}</SkillTitle>
-                <SkillList>
-                  {skill.skills.map((item, index_x) => (
-                    <SkillItem key={`skill-x-${index_x}`}>
-                      <SkillImage src={item.image} />
-                      {item.name}
-                    </SkillItem>
-                  ))}
-                </SkillList>
-              </Skill>
-            </Tilt>
+            <Skill key={`skill-${index}`}>
+              <SkillTitle>{skill.title}</SkillTitle>
+              <SkillList>
+                {skill.skills.map((item, index_x) => (
+                  <SkillItem key={`skill-x-${index_x}`}>
+                    <SkillImage src={item.image} alt="" />
+                    {item.name}
+                  </SkillItem>
+                ))}
+              </SkillList>
+            </Skill>
           ))}
         </SkillsContainer>
       </Wrapper>

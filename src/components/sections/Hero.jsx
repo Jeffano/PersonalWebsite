@@ -3,9 +3,9 @@ import styled from "styled-components";
 import { Bio } from "../../data/constants";
 import Typewriter from "typewriter-effect";
 import HeroImg from "../../images/Jeffano.jpg";
-import HeroBgAnimation from "../HeroBgAnimation";
 import { Tilt } from "react-tilt";
 import { motion } from "framer-motion";
+import { ArrowOutwardRounded } from "@mui/icons-material";
 import {
   headContainerAnimation,
   headContentAnimation,
@@ -26,19 +26,19 @@ const HeroContainer = styled.div`
   @media (max-width: 640px) {
     padding: 32px 16px;
   }
-
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 70% 95%, 0 100%);
 `;
 const HeroInnerContainer = styled.div`
   position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 64px;
   width: 100%;
   max-width: 1100px;
 
   @media (max-width: 960px) {
     flex-direction: column;
+    gap: 32px;
   }
 `;
 const HeroLeftContainer = styled.div`
@@ -46,156 +46,136 @@ const HeroLeftContainer = styled.div`
   order: 1;
   @media (max-width: 960px) {
     order: 2;
-    margin-bottom: 30px;
     display: flex;
-    gap: 6px;
     flex-direction: column;
     align-items: center;
   }
 `;
 const HeroRightContainer = styled.div`
-  width: 100%;
+  flex-shrink: 0;
   order: 2;
-  display: flex;
-  justify-content: end;
   @media (max-width: 960px) {
     order: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-contents: center;
-    margin-bottom: 80px;
-  }
-
-  @media (max-width: 640px) {
-    margin-bottom: 30px;
   }
 `;
 
-const Title = styled.div`
-  font-weight: 700;
-  font-size: 50px;
+const Greeting = styled.span`
+  display: block;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 32px;
+  color: ${({ theme }) => theme.text_secondary};
+
+  @media (max-width: 960px) {
+    font-size: 16px;
+    line-height: 26px;
+  }
+`;
+
+const Title = styled.h1`
+  font-weight: 600;
+  font-size: 64px;
+  letter-spacing: -0.03em;
   color: ${({ theme }) => theme.text_primary};
-  line-height: 68px;
+  line-height: 1.15;
 
   @media (max-width: 960px) {
     text-align: center;
+    font-size: 44px;
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 640px) {
     font-size: 40px;
-    line-height: 48px;
-    margin-bottom: 8px;
+  }
+
+  ${Greeting} {
+    letter-spacing: 0;
   }
 `;
 
 const TextLoop = styled.div`
-  font-weight: 600;
-  font-size: 32px;
+  font-weight: 500;
+  font-size: 24px;
   display: flex;
-  gap: 12px;
-  color: ${({ theme }) => theme.text_primary};
-  line-height: 68px;
+  gap: 8px;
+  color: ${({ theme }) => theme.text_secondary};
+  line-height: 36px;
+  margin: 8px 0 24px;
 
   @media (max-width: 960px) {
-    text-align: center;
-  }
-
-  @media (max-width: 960px) {
-    font-size: 22px;
-    line-height: 48px;
-    margin-bottom: 16px;
+    justify-content: center;
+    font-size: 19px;
+    line-height: 30px;
+    margin-bottom: 20px;
   }
 `;
 
 const Span = styled.div`
-  cursor: pointer;
   color: ${({ theme }) => theme.primary};
 `;
 
 const SubTitle = styled.div`
-  font-size: 20px;
-  line-height: 32px;
-  margin-bottom: 42px;
-  color: ${({ theme }) => theme.text_primary + 95};
+  font-size: 16px;
+  line-height: 28px;
+  max-width: 560px;
+  margin-bottom: 32px;
+  color: ${({ theme }) => theme.text_secondary};
 
   @media (max-width: 960px) {
     text-align: center;
-  }
-
-  @media (max-width: 960px) {
-    font-size: 16px;
-    line-height: 32px;
+    font-size: 15px;
+    line-height: 26px;
   }
 `;
 
 const ResumeButton = styled.a`
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px 0 28px;
   text-decoration: none;
-  width: 95%;
-  max-width: 300px;
-  text-align: center;
-  padding: 16px 0;
-  color: white;
-  border-radius: 50px;
-  font-weight: 600;
-  font-size: 20px;
-  cursor: pointer;
-  background: linear-gradient(
-    225deg,
-    #4688BD 0%,
-    #304B8E 100%
-  );
-  box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2);
-  transition: all 0.4s ease-in-out;
+  font-weight: 500;
+  font-size: 16px;
+  color: ${({ theme }) => theme.bg};
+  background: ${({ theme }) => theme.primary};
+  border: 1px solid ${({ theme }) => theme.primary};
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
 
-  &:hover {
-    transform: scale(1.05);
-    box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.25);
-    filter: brightness(1.05);
+  svg {
+    font-size: 18px;
+    transition: transform 0.2s ease;
   }
 
-  @media (max-width: 640px) {
-    padding: 12px 0;
-    font-size: 18px;
+  @media (hover: hover) {
+    &:hover {
+      background: transparent;
+      color: ${({ theme }) => theme.primary};
+    }
+    &:hover svg {
+      transform: translate(2px, -2px);
+    }
   }
 `;
 
 const Img = styled.img`
-  border-radius: 50%;
-  width: 100%;
-  height: 100%;
-  max-width: 400px;
-  max-height: 400px;
-  border: 2px solid ${({ theme }) => theme.primary};
-
-  @media (max-width: 640px) {
-    max-width: 280px;
-    max-height: 280px;
-  }
-`;
-
-const HeroBg = styled.div`
-  position: absolute;
-  display: flex;
-  justify-content: end;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  max-width: 1360px;
-  overflow: hidden;
-  padding: 0 30px;
-  top: 50%;
-  left: 50%;
-  -webkit-transform: translateX(-50%) translateY(-50%);
-  transform: translateX(-50%) translateY(-50%);
+  display: block;
+  width: 400px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 28px;
+  border: 1px solid ${({ theme }) => theme.primary + "1A"};
 
   @media (max-width: 960px) {
-    justify-content: center;
-    padding: 0 0px;
+    width: 320px;
+    height: 320px;
+  }
+
+  @media (max-width: 640px) {
+    width: 240px;
+    height: 240px;
+    border-radius: 24px;
   }
 `;
 
@@ -203,16 +183,16 @@ const Hero = () => {
   return (
     <div id="About">
       <HeroContainer>
-        <HeroBg>
-          <HeroBgAnimation />
-        </HeroBg>
-
-        <motion.div {...headContainerAnimation}>
+        <motion.div
+          {...headContainerAnimation}
+          style={{ width: "100%", maxWidth: 1100 }}
+        >
           <HeroInnerContainer>
             <HeroLeftContainer>
               <motion.div {...headTextAnimation}>
                 <Title>
-                  Hi, I am <br /> {Bio.name}
+                  <Greeting>Hi, I am</Greeting>
+                  {Bio.name}
                 </Title>
                 <TextLoop>
                   I am a
@@ -234,6 +214,7 @@ const Hero = () => {
 
               <ResumeButton href={Bio.resume} target="_blank">
                 Resume
+                <ArrowOutwardRounded />
               </ResumeButton>
             </HeroLeftContainer>
             <HeroRightContainer>

@@ -1,6 +1,6 @@
 import React from "react";
 import styled from "styled-components";
-import EarthCanvas from "../canvas/Earth";
+import { ArrowOutwardRounded } from "@mui/icons-material";
 
 const Container = styled.div`
   display: flex;
@@ -52,19 +52,15 @@ const Desc = styled.div`
 `;
 
 const ContactInfo = styled.div`
-  width: 95%;
-  max-width: 600px;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid ${({ theme }) => theme.primary + "1A"};
-  padding: 32px;
-  border-radius: 12px;
-  box-shadow: rgba(48, 75, 142, 0.1) 0px 4px 24px;
+  width: 100%;
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
   margin-top: 28px;
-  gap: 20px;
-  background: ${({ theme }) => theme.primary};
-  @media (max-width: 768px) {
-    padding: 24px;
+  @media (max-width: 720px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 `;
 
@@ -72,22 +68,53 @@ const Link = styled.a`
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 18px;
-  color: ${({ theme }) => theme.bg};
+  padding: 20px;
   text-decoration: none;
-  transition: color 0.2s ease;
+  color: ${({ theme }) => theme.primary};
+  background: ${({ theme }) => theme.card};
+  border: 1px solid ${({ theme }) => theme.primary + "1A"};
+  border-radius: 20px;
+  transition: background 0.25s ease, color 0.25s ease;
   svg {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     flex-shrink: 0;
-    color: ${({ theme }) => theme.bg};
   }
-  &:hover {
-    color: #83D7EA;
+  svg:last-child {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.25s ease;
   }
-  @media (max-width: 768px) {
-    font-size: 16px;
+  @media (hover: hover) {
+    &:hover {
+      background: ${({ theme }) => theme.primary};
+      color: ${({ theme }) => theme.bg};
+    }
+    &:hover * {
+      color: inherit;
+    }
+    &:hover svg:last-child {
+      transform: translate(2px, -2px);
+    }
   }
+`;
+
+const LinkText = styled.div`
+  flex: 1;
+  min-width: 0;
+`;
+
+const LinkLabel = styled.div`
+  font-size: 12px;
+  font-weight: 500;
+  color: ${({ theme }) => theme.text_secondary};
+  transition: color 0.25s ease;
+`;
+
+const LinkValue = styled.div`
+  font-size: 15px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
 `;
 
 const MailIcon = () => (
@@ -107,7 +134,6 @@ const Contact = () => {
   return (
     <Container>
       <Wrapper>
-        {/* <EarthCanvas /> */}
         <Title>Contact</Title>
         <Desc>
           Feel free to reach out to me for any questions or opportunities!
@@ -115,11 +141,19 @@ const Contact = () => {
         <ContactInfo>
           <Link href="mailto:jeffanojohn@gmail.com">
             <MailIcon />
-            jeffanojohn@gmail.com
+            <LinkText>
+              <LinkLabel>Email</LinkLabel>
+              <LinkValue>jeffanojohn@gmail.com</LinkValue>
+            </LinkText>
+            <ArrowOutwardRounded />
           </Link>
           <Link href="https://www.linkedin.com/in/jeffanojohn/" target="_blank" rel="noopener noreferrer">
             <LinkedInIcon />
-            linkedin.com/in/jeffanojohn
+            <LinkText>
+              <LinkLabel>LinkedIn</LinkLabel>
+              <LinkValue>linkedin.com/in/jeffanojohn</LinkValue>
+            </LinkText>
+            <ArrowOutwardRounded />
           </Link>
         </ContactInfo>
       </Wrapper>

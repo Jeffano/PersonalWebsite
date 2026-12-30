@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import { Bio } from "../data/constants";
+import { glass } from "../utils/glass";
 import { CloseRounded, GitHub, MenuRounded } from "@mui/icons-material";
 
 // Below this width the links collapse into the hamburger menu.
@@ -30,23 +31,19 @@ const Bar = styled.div`
 `;
 
 const NavbarContainer = styled.div`
-  height: 64px;
-  padding: 0 12px 0 24px;
-  display: flex;
+  ${glass}
+  height: 60px;
+  padding: 0 10px 0 22px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
   border-radius: 999px;
-  background: ${({ theme }) => theme.card + "CC"};
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid ${({ theme }) => theme.text_primary + "14"};
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-  transition: border-radius 0.2s ease;
   ${mobile} {
+    display: flex;
+    justify-content: space-between;
     height: 56px;
     padding: 0 6px 0 18px;
-    border-radius: ${({ $isOpen }) => ($isOpen ? "20px 20px 0 0" : "999px")};
   }
 `;
 
@@ -54,14 +51,11 @@ const NavLogo = styled.a`
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  font-weight: 500;
-  font-size: 18px;
+  font-weight: 600;
+  font-size: 16px;
   text-decoration: none;
   white-space: nowrap;
   color: ${({ theme }) => theme.text_primary};
-  ${mobile} {
-    font-size: 16px;
-  }
 `;
 
 const Accent = styled.span`
@@ -69,19 +63,17 @@ const Accent = styled.span`
 `;
 
 const Bracket = styled(Accent)`
-  font-size: 28px;
+  font-size: 20px;
+  font-weight: 500;
   line-height: 1;
-  margin: 0 2px;
-  ${mobile} {
-    font-size: 22px;
-  }
+  margin: 0 3px;
 `;
 
 const NavItems = styled.ul`
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: 4px;
   list-style: none;
   ${mobile} {
     display: none;
@@ -89,33 +81,43 @@ const NavItems = styled.ul`
 `;
 
 const NavLink = styled.a`
-  color: ${({ theme }) => theme.text_primary};
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
   font-weight: 500;
   text-decoration: none;
-  transition: color 0.2s ease-in-out;
-  &:hover {
-    color: ${({ theme }) => theme.primary};
+  color: ${({ theme }) => theme.text_primary};
+  transition: background 0.2s ease, color 0.2s ease;
+  @media (hover: hover) {
+    &:hover {
+      color: ${({ theme }) => theme.primary};
+      background: ${({ theme }) => theme.primary + "14"};
+    }
   }
 `;
 
 const GithubButton = styled.a`
-  border: 1px solid ${({ theme }) => theme.primary};
-  color: ${({ theme }) => theme.primary};
+  justify-self: end;
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  flex-shrink: 0;
   height: 40px;
-  padding: 0 18px;
+  padding: 0 18px 0 14px;
   border-radius: 999px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
   text-decoration: none;
-  transition: background 0.2s ease-in-out;
-  &:hover {
-    background: ${({ theme }) => theme.primary + "14"};
+  color: ${({ theme }) => theme.primary};
+  background: ${({ theme }) => theme.card + "99"};
+  border: 1px solid ${({ theme }) => theme.primary + "33"};
+  transition: background 0.2s ease, color 0.2s ease;
+  @media (hover: hover) {
+    &:hover {
+      background: ${({ theme }) => theme.primary};
+      color: ${({ theme }) => theme.bg};
+    }
   }
   ${mobile} {
     display: none;
@@ -143,21 +145,18 @@ const MenuButton = styled.button`
 `;
 
 const MobileMenu = styled.div`
+  ${glass}
   display: none;
   ${mobile} {
     display: flex;
   }
   position: absolute;
-  top: 100%;
+  top: calc(100% + 8px);
   left: 0;
   right: 0;
   flex-direction: column;
-  padding: 8px 12px 16px;
-  background: ${({ theme }) => theme.card};
-  border: 1px solid ${({ theme }) => theme.text_primary + "14"};
-  border-top: none;
-  border-radius: 0 0 20px 20px;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1);
+  padding: 10px;
+  border-radius: 28px;
   transform-origin: top;
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
   opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
@@ -167,9 +166,9 @@ const MobileMenu = styled.div`
 `;
 
 const MobileLink = styled.a`
-  padding: 14px 12px;
-  border-radius: 12px;
-  font-size: 17px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  font-size: 16px;
   font-weight: 500;
   text-decoration: none;
   color: ${({ theme }) => theme.text_primary};
@@ -192,7 +191,7 @@ const MobileGithubButton = styled.a`
   font-weight: 500;
   text-decoration: none;
   background: ${({ theme }) => theme.primary};
-  color: ${({ theme }) => theme.white};
+  color: ${({ theme }) => theme.bg};
 `;
 
 const Navbar = () => {
@@ -223,7 +222,7 @@ const Navbar = () => {
   return (
     <Nav>
       <Bar ref={barRef}>
-        <NavbarContainer $isOpen={isOpen}>
+        <NavbarContainer>
           <NavLogo href="#About" onClick={close}>
             <Bracket>&lt;</Bracket>Jeffano<Accent>/</Accent>John
             <Bracket>&gt;</Bracket>
@@ -257,7 +256,12 @@ const Navbar = () => {
           </MenuButton>
         </NavbarContainer>
 
-        <MobileMenu id="mobile-menu" $isOpen={isOpen} aria-hidden={!isOpen}>
+        <MobileMenu
+          id="mobile-menu"
+          $isOpen={isOpen}
+          $tint="CC"
+          aria-hidden={!isOpen}
+        >
           {LINKS.map((link) => (
             <MobileLink
               key={link}

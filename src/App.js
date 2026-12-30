@@ -17,6 +17,8 @@ const Body = styled.div`
   background-color: ${({ theme }) => theme.bg};
   width: 100%;
   overflow-x: hidden;
+  /* "hidden" also makes this a scroll box, which flashes a second scrollbar while projects are filtered */
+  overflow-x: clip;
   position: relative;
 `;
 

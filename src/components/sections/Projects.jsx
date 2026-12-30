@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { projects } from "../../data/constants";
+import { glass, glassSurface } from "../../utils/glass";
 import ProjectCard from "../cards/ProjectCard";
 
 const Container = styled.div`
@@ -51,61 +53,114 @@ const Desc = styled.div`
 `;
 
 const ToggleButtonGroup = styled.div`
+  ${glass}
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  border: 1.5px solid ${({ theme }) => theme.primary};
-  color: ${({ theme }) => theme.primary};
-  font-size: 16px;
-  border-radius: 12px;
-  overflow: hidden;
+  gap: 4px;
+  padding: 5px;
+  margin: 0 0 28px;
+  font-size: 14px;
   font-weight: 500;
-  margin: 22px 0;
-  /* On phones and tablets, show the filters as separate wrapping chips instead of one segmented bar */
+  color: ${({ theme }) => theme.text_secondary};
+  border-radius: 999px;
+  isolation: isolate;
+  /* On phones and tablets, show the filters as separate wrapping chips instead of one bar */
   @media (max-width: 960px) {
-    border: none;
     gap: 8px;
+    padding: 0;
+    margin-bottom: 20px;
     font-size: 13px;
-    margin: 12px 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 `;
 
 const ToggleButton = styled.button`
-  padding: 8px 18px;
+  position: relative;
+  padding: 9px 18px;
   border: none;
+  border-radius: 999px;
   background: transparent;
   color: inherit;
   font: inherit;
   cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
-  &:hover {
-    background: ${({ theme }) => theme.primary + 20};
-  }
-  ${({ $active, theme }) =>
-    $active &&
-    `
-    &, &:hover {
-      background: ${theme.primary};
-      color: ${theme.bg};
+  @media (hover: hover) {
+    &:hover {
+      color: ${({ theme }) => theme.primary};
+      background: ${({ theme }) => theme.primary + "0F"};
     }
-  `}
+  }
   @media (max-width: 960px) {
+    /* Not the full glass: its stacking context would hide the sliding pill behind other chips */
+    ${glassSurface}
     padding: 8px 14px;
-    border-radius: 999px;
-    border: 1.5px solid ${({ theme }) => theme.primary + 60};
-    ${({ $active, theme }) => $active && `border-color: ${theme.primary};`}
+  }
+  ${({ $active, theme }) => $active && `&, &:hover { color: ${theme.bg}; }`}
+`;
+
+// Navy pill behind the active filter; framer-motion slides it between buttons through its layoutId.
+// It sits above every button's background but below the labels.
+const ActivePill = styled(motion.span)`
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0) 50%,
+      rgba(255, 255, 255, 0.08) 100%
+    ),
+    ${({ theme }) => theme.primary};
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.2),
+    0 2px 8px ${({ theme }) => theme.primary + "40"};
+  /* Cover the button's border when the filters are separate chips */
+  @media (max-width: 960px) {
+    inset: -1px;
   }
 `;
 
-const Divider = styled.div`
-  width: 1.5px;
-  background: ${({ theme }) => theme.primary};
-  @media (max-width: 960px) {
-    display: none;
+const ToggleLabel = styled.span`
+  position: relative;
+  z-index: 2;
+`;
+
+// Eases the grid's height as rows are added or removed, so the sections below glide instead of jumping
+const HeightFrame = styled.div`
+  width: 100%;
+  transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 `;
+
+const SmoothHeight = ({ children }) => {
+  const contentRef = useRef(null);
+  const [height, setHeight] = useState();
+
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) =>
+      setHeight(entry.contentRect.height)
+    );
+    observer.observe(contentRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <HeightFrame style={{ height }}>
+      <div ref={contentRef}>{children}</div>
+    </HeightFrame>
+  );
+};
 
 const CardContainer = styled.div`
+  position: relative;
   width: 100%;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -123,18 +178,48 @@ const CardContainer = styled.div`
   }
 `;
 
+// Stretches its card to the row height; framer-motion moves, adds and removes it when filtering
+const CardSlot = styled(motion.div)`
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+`;
+
+const CARD_VARIANTS = {
+  hidden: { opacity: 0, scale: 0.9, zIndex: 1 },
+  // Later cards start slightly after earlier ones, up to a limit so long lists stay quick
+  shown: (index) => ({
+    opacity: 1,
+    scale: 1,
+    zIndex: 1,
+    transition: {
+      duration: 0.35,
+      ease: "easeOut",
+      delay: 0.08 + Math.min(index, 8) * 0.03,
+    },
+  }),
+  removed: {
+    opacity: 0,
+    scale: 0.9,
+    zIndex: 0,
+    pointerEvents: "none",
+    transition: { duration: 0.2, ease: "easeIn", zIndex: { duration: 0 } },
+  },
+};
+
 // Each "value" must match the "category" field in constants.js
 const FILTERS = [
-  { value: "all", label: "ALL" },
+  { value: "all", label: "All" },
   { value: "ai", label: "AI" },
-  { value: "web-app", label: "WEB APPLICATIONS" },
-  { value: "ml", label: "MACHINE LEARNING" },
-  { value: "python", label: "PYTHON APPLICATIONS" },
-  { value: "java", label: "JAVA APPLICATIONS" },
+  { value: "web-app", label: "Web Applications" },
+  { value: "ml", label: "Machine Learning" },
+  { value: "python", label: "Python Applications" },
+  { value: "java", label: "Java Applications" },
 ];
 
 const Projects = ({ openModal, setOpenModal }) => {
   const [toggle, setToggle] = useState("all");
+  const reduceMotion = useReducedMotion();
 
   const visibleProjects =
     toggle === "all"
@@ -148,30 +233,57 @@ const Projects = ({ openModal, setOpenModal }) => {
         <Desc style={{ marginBottom: "40px" }}>My Personal Projects</Desc>
 
         <ToggleButtonGroup>
-          {FILTERS.map((filter, index) => (
-            <React.Fragment key={filter.value}>
-              {index > 0 && <Divider />}
-              <ToggleButton
-                $active={toggle === filter.value}
-                type="button"
-                onClick={() => setToggle(filter.value)}
-              >
-                {filter.label}
-              </ToggleButton>
-            </React.Fragment>
+          {FILTERS.map((filter) => (
+            <ToggleButton
+              key={filter.value}
+              $active={toggle === filter.value}
+              aria-pressed={toggle === filter.value}
+              type="button"
+              onClick={() => setToggle(filter.value)}
+            >
+              {toggle === filter.value && (
+                <ActivePill
+                  layoutId="active-filter"
+                  initial={false}
+                  style={{ borderRadius: 20 }}
+                  transition={
+                    reduceMotion
+                      ? { duration: 0 }
+                      : { type: "spring", duration: 0.5, bounce: 0.15 }
+                  }
+                />
+              )}
+              <ToggleLabel>{filter.label}</ToggleLabel>
+            </ToggleButton>
           ))}
         </ToggleButtonGroup>
 
-        <CardContainer>
-          {visibleProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              openModal={openModal}
-              setOpenModal={setOpenModal}
-            />
-          ))}
-        </CardContainer>
+        <SmoothHeight>
+          <CardContainer>
+            <AnimatePresence mode="popLayout" initial={false}>
+              {visibleProjects.map((project, index) => (
+                <CardSlot
+                  key={project.id}
+                  layout={reduceMotion ? false : "position"}
+                  custom={index}
+                  variants={reduceMotion ? undefined : CARD_VARIANTS}
+                  initial="hidden"
+                  animate="shown"
+                  exit="removed"
+                  transition={{
+                    layout: { type: "spring", duration: 0.55, bounce: 0.12 },
+                  }}
+                >
+                  <ProjectCard
+                    project={project}
+                    openModal={openModal}
+                    setOpenModal={setOpenModal}
+                  />
+                </CardSlot>
+              ))}
+            </AnimatePresence>
+          </CardContainer>
+        </SmoothHeight>
       </Wrapper>
     </Container>
   );
